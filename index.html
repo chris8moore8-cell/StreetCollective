@@ -256,7 +256,7 @@ body:not(.col) #v-collective{display:none}
 .brand .alts{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 </style>
 <section class="hero" data-home id="home" aria-label="The Street Collective">
-  <img class="bg on" style="object-position:50% 75%" src="img/hero.jpg" alt="Player in a blue vintage Japan jersey holding a ball on a night court" fetchpriority="high">
+  <video class="bg on" id="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Player juggling a ball off a wall in San Diego"></video>
   <div class="brand">
     <p class="wm">The Street Collective</p>
     <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
@@ -325,6 +325,7 @@ html{scroll-padding-top:var(--nav)}
 .hero .brand{top:58%}
 @media(max-width:899px){.hero .bts{width:min(100%,290px);gap:8px}.hero .brand .btn{padding:9px 4px;font-size:9.5px;letter-spacing:.12em;border-radius:2px}}
 @media(max-width:350px){.hero .brand .btn{font-size:8.5px;letter-spacing:.08em}}
+.hero video.bg{object-position:50% 50%;transition:none}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">
@@ -475,6 +476,7 @@ fit();addEventListener("resize",fit);
 const top=document.getElementById("top"),hero=document.getElementById("home");
 const io=new IntersectionObserver(([e])=>top.classList.toggle("past",!e.isIntersecting),{threshold:.15});io.observe(hero);
 }
+{const v=document.getElementById("hv");if(v){v.muted=true;if(matchMedia("(prefers-reduced-motion: reduce)").matches)v.pause();else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}}
 </script>
 </body>
 </html>

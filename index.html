@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Street Collective</title>
+<meta name="claude:search" content="Home page for a street soccer collective. A fixed top bar with the menu, a Collective page that is a scattered photo album of film photos you can tap to enlarge, a full-screen film photo hero, with the brand's thin geometric logo and a Collective Cup I date line with a register-your-team button, followed by three full-width, full-height photo sections that link to free pickup sign-up, the collective, and the tournament. Minimal, light uppercase type in the style of a running-club brand site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet street brand, the film photos do the talking
+   IDEA   a contact sheet: full frames, thin geometric lettering like the logo
+   PICTURE the photos themselves, full bleed, hero that fades through film frames, then three tall frames
+   COLOUR  black, white, photo colour only
+   TYPE    Jost light, uppercase with wide tracking for labels, matching the logo
+   LAYOUT  phone: hero then three full-screen sections stacked; laptop: three tall tiles side by side */
+:root{color-scheme:dark;--ink:#fff;--bg:#000;--mute:rgba(255,255,255,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,'Century Gothic',Futura,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.cap{text-transform:uppercase;letter-spacing:.18em;font-weight:400;font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:700px),(hover:none){.dd{display:none!important}}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+body.vgo main{animation:vin 1.1s cubic-bezier(.22,.61,.36,1) backwards}
+body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){body.vgo main,body.vgo [data-home]{animation:none}}
+</style>
+</head>
+<body>
+<script>document.body.classList.toggle('col',location.hash==='#collective');document.body.classList.toggle('pk',location.hash==='#pickup');document.body.classList.toggle('cp',location.hash==='#cup')</script>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);background:#000;border-bottom:1px solid rgba(255,255,255,.85)}
+.top .logo{display:block;height:30px;width:auto}
+.nav{display:flex;gap:12px}
+.nav a{text-decoration:none;padding:16px 0;font-size:10px;letter-spacing:.08em;white-space:nowrap;opacity:.8;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{opacity:1;border-color:#fff}
+.ni{display:flex;align-items:center;align-self:stretch}
+.dd{position:absolute;top:100%;left:0;right:0;background:#000;border-bottom:1px solid rgba(255,255,255,.85);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(0,0,0,.6);pointer-events:none}
+.ni:hover .dd,.ni:focus-within .dd{visibility:visible;opacity:1;transform:none;transition:opacity .28s ease,transform .28s ease,visibility 0s}
+.ni.shut .dd{visibility:hidden!important;opacity:0!important}
+.dg{display:grid;grid-template-columns:1fr 1fr 1.25fr}
+.dc{padding:30px clamp(16px,2.5vw,40px) 34px;text-align:left}
+.dc:first-child{padding-left:max(5vw,16px)}.dc:last-child{padding-right:max(5vw,16px)}
+.nav .dd a.fi{margin:0 0 14px;opacity:1}
+.nav .dd a.fi:hover{text-decoration:none}
+.nav .dd a.fi img{transition:opacity .3s}
+.nav .dd a.fi:hover img{opacity:.85}
+.nav .dl{margin:0 0 22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;white-space:normal}
+.nav .dd a{display:block;padding:0;margin:0 0 15px;font-size:15px;letter-spacing:.02em;text-transform:none;opacity:.9;border:0;white-space:normal}
+.nav .dd a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .dn{margin:0;color:var(--mute);font-size:14px;line-height:1.5;white-space:normal}
+.dd .df img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin:0 0 14px}
+@media(max-width:700px){.dg{grid-template-columns:1fr 1fr}.dd .df{display:none}}
+.nav a:focus-visible,.go:focus-visible{outline:1px solid #fff;outline-offset:4px}
+@media(max-width:380px){.top{gap:10px}.top .logo{height:26px}.nav{gap:9px}.nav a{letter-spacing:.05em}}
+@media(min-width:600px){.top .logo{height:34px}.nav{gap:24px}.nav a{font-size:11px;letter-spacing:.16em}}
+@media(min-width:900px){.top{height:76px}.top .logo{height:40px}.nav{gap:40px}.nav a{font-size:12px;letter-spacing:.2em}}
+</style>
+<header class="top" id="top">
+  <a href="#home" aria-label="The Street Collective, home"><img class="logo" src="img/mono.png" alt="The Street Collective"></a>
+  <nav class="nav" aria-label="Main">
+    <a class="cap on" href="#home">Home</a>
+    <div class="ni"><a class="cap" href="#pickup">Pickup</a>
+      <div class="dd"><div class="dg">
+        <div class="dc"><p class="dl">Pickup</p><a href="#pickup" data-tab="pk:format">Format</a><a href="#pickup" data-tab="pk:signup">Sign up</a></div>
+        <div class="dc"><p class="dl">Next session</p><a href="#pickup" data-tab="pk:signup" id="nxt">Sign up</a><p class="dn">Every Monday and Wednesday.</p></div>
+        <div class="dc df"><p class="dl">The Collective</p><a class="fi" href="#collective"><img src="img/t/bench.jpg" alt="The Collective" loading="lazy" style="object-position:50% 54%"></a><p class="dn">Shot in San Diego, CA.</p></div>
+      </div></div></div>
+    <a class="cap" href="#collective">Collective</a>
+    <div class="ni"><a class="cap" href="#cup">Cup</a>
+      <div class="dd"><div class="dg">
+        <div class="dc"><p class="dl">Collective Cup I</p><a href="#cup" data-tab="cp:format">Format</a><a href="#cup" data-tab="cp:team">Register a team</a><a href="#cup" data-tab="cp:guest">RSVP as guest</a></div>
+        <div class="dc"><p class="dl">Saturday, January 23rd</p><p class="dn">$20 a person.<br>$100 a team.</p></div>
+        <div class="dc df"><p class="dl">Collective Cup I, Jan 23rd</p><a class="fi" href="#cup" data-tab="cp:team"><img src="img/t/cup.jpg" alt="Collective Cup I" loading="lazy" style="object-position:50% 83%"></a><p class="dn">Block party meets street tournament.</p></div>
+      </div></div></div>
+  </nav>
+</header>
+
+<style>
+body.col [data-home],body.pk [data-home],body.cp [data-home]{display:none}
+body:not(.cp) #v-cup{display:none}
+body:not(.pk) #v-pickup{display:none}
+body:not(.col) #v-collective{display:none}
+#v-collective{padding:calc(var(--nav) + 32px) clamp(10px,2.5vw,28px) 80px}
+#v-collective h1 .big{font-size:clamp(17px,5vw,26px);letter-spacing:.06em}
+#v-collective h1{margin:0 calc(-1*clamp(10px,2.5vw,28px)) 44px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.85);font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;font-size:clamp(11px,2.9vw,15px);text-align:center}
+.album{--sp:clamp(18px,4.5vw,44px);display:flex;gap:var(--sp);align-items:flex-start;max-width:1700px;margin:0 auto}
+.acol{flex:1 1 0;display:flex;flex-direction:column;gap:var(--sp)}
+.shot{display:block;border:0;padding:0;background:none;cursor:zoom-in;color:inherit}
+.shot img{width:100%;height:auto;transition:opacity .3s}
+.shot:hover img{opacity:.88}
+.shot.rv{opacity:0;transform:translateY(28px)}
+.shot.rv.in{opacity:1;transform:none;transition:opacity 1.2s cubic-bezier(.33,.1,.25,1),transform 1.5s cubic-bezier(.22,.61,.36,1)}
+@media(prefers-reduced-motion:reduce){.shot.rv{transform:none!important}.shot.rv.in{transition:opacity 1.8s ease!important}}
+.shot:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(64px,env(safe-area-inset-top)) 12px max(72px,env(safe-area-inset-bottom))}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-out;touch-action:pan-y}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:400 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+.lb button:focus-visible{outline:1px solid #fff;outline-offset:-4px}
+.lb .x{top:max(10px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+.lb .n{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));cursor:default;opacity:.7}
+.lb .pv,.lb .nx{bottom:max(14px,env(safe-area-inset-bottom))}
+.lb .pv{left:max(8px,env(safe-area-inset-left))}.lb .nx{right:max(8px,env(safe-area-inset-right))}
+</style>
+<main id="v-collective">
+  <h1><span class="big">The Collective</span><br>Shot on film<br>San Diego, Calif.</h1>
+  <div class="album" id="album"></div>
+</main>
+<style>
+#v-pickup{padding:calc(var(--nav) + 32px) clamp(16px,5vw,48px) 96px;max-width:560px;margin:0 auto}
+#v-pickup h1{margin:0 0 44px;font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;font-size:clamp(11px,2.9vw,15px);text-align:center}
+.pf label,.pf legend{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin:0 0 10px;padding:0}
+.pf .f{margin:0 0 32px;border:0;padding:0}
+.pf input[type=text],.pf input[type=email],.pf input[type=tel]{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.85);border-radius:0;color:#fff;font:300 18px Jost,sans-serif;padding:8px 0 12px;outline:0}
+.pf input:focus-visible{border-bottom-width:2px}
+.pf .opts{display:grid;gap:10px}
+.pf .opt{position:relative}
+.pf .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pf .opt span{display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.4);padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pf .opt input:checked+span{border-color:#fff;background:#fff;color:#000}
+.pf .opt input:focus-visible+span{outline:1px solid #fff;outline-offset:3px}
+.pf button{width:100%;background:#fff;color:#000;border:0;padding:18px;font:400 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.pf button:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.pdone{display:none;text-align:center;padding:48px 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:2}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:0 0 40px}
+.tabs button{background:none;color:#fff;border:1px solid rgba(255,255,255,.4);padding:16px 6px;font:400 10px/1.3 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:#fff;color:#000;border-color:#fff}
+.tabs button:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.tp{display:none}.tp.on{display:block}
+.fmt .row{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
+.fmt .row:last-of-type{border-bottom:1px solid rgba(255,255,255,.35)}
+.fmt .row span:first-child{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;padding-top:3px;flex:none}
+.fmt .row span:last-child{text-align:right}
+.fmt .lead{margin:0 0 28px;color:var(--mute);text-align:center;font-size:16px}
+.fmt .small2{margin:28px 0 0;font-size:14px}
+.perr{margin:16px 0 0;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--mute);min-height:1em}
+.rosters{margin-top:64px}
+.rosters .rs{margin:0 0 40px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.rosters .rt{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.rosters .rt span:last-child{opacity:.7}
+.rosters ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px;color:var(--mute);font-size:15px}
+.rosters li{padding:3px 0;break-inside:avoid}
+.rosters .none,.rosters .stat{color:var(--mute);font-size:14px;margin:0}
+</style>
+<main id="v-pickup">
+  <h1>Pickup<br>Every Monday and Wednesday</h1>
+  <div class="tabs" data-g="pk" style="--n:2" role="tablist">
+    <button type="button" role="tab" data-tab="pk:format">Format</button>
+    <button type="button" role="tab" data-tab="pk:signup">Sign up</button>
+  </div>
+  <section class="tp fmt" data-tp="pk:format">
+    <div class="row"><span>When</span><span>Monday and Wednesday</span></div>
+    <div class="row"><span>Cost</span><span>Free</span></div>
+  </section>
+  <section class="tp" data-tp="pk:signup">
+    <form class="pf" id="pf" novalidate>
+      <fieldset class="f"><legend>Session</legend><div class="opts" id="pfopts"></div></fieldset>
+      <div class="f"><label for="pn">Name</label><input id="pn" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="pe">Email</label><input id="pe" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="pp">Phone</label><input id="pp" type="tel" autocomplete="tel"></div>
+      <button type="submit">Sign up</button>
+      <p class="perr" id="perr" role="alert"></p>
+    </form>
+    <div class="pdone" id="pdone" role="status"></div>
+    <div class="rosters" id="rosters" aria-live="polite"></div>
+  </section>
+</main>
+<style>
+#v-cup{padding:calc(var(--nav) + 32px) clamp(16px,5vw,48px) 96px;max-width:560px;margin:0 auto}
+#v-cup h1{margin:0 0 44px;font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;font-size:clamp(11px,2.9vw,15px);text-align:center}
+.cpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 44px}
+.cpick label{position:relative}
+.cpick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.cpick span{display:block;text-align:center;border:1px solid rgba(255,255,255,.4);padding:18px 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.cpick input:checked+span{border-color:#fff;background:#fff;color:#000}
+.cpick input:focus-visible+span{outline:1px solid #fff;outline-offset:3px}
+.cf{display:none}.cf.on{display:block}
+</style>
+<main id="v-cup">
+  <h1>Collective Cup I<br>Saturday, January 23rd</h1>
+  <div class="tabs" data-g="cp" style="--n:3" role="tablist">
+    <button type="button" role="tab" data-tab="cp:format">Format</button>
+    <button type="button" role="tab" data-tab="cp:team">Register a team</button>
+    <button type="button" role="tab" data-tab="cp:guest">RSVP as guest</button>
+  </div>
+  <section class="tp fmt" data-tp="cp:format">
+    <p class="lead">A block party built around street soccer. DJ, coffee, drinks. Bring friends, players or not.</p>
+    <div class="row"><span>Date</span><span>Saturday, January 23rd</span></div>
+    <div class="row"><span>Teams</span><span>Five a side</span></div>
+    <div class="row"><span>Price</span><span>$20 a person, $100 a team</span></div>
+    <div class="row"><span>Prize</span><span>Custom Nike Street Collective jersey, tagged Collective #1</span></div>
+    <p class="lead small2">Not for profit. Every dollar goes to the kits and the day. A new kit every Cup, numbered by the tournament it was won.</p>
+  </section>
+  <section class="tp" data-tp="cp:team">
+    <form class="pf" id="cf-team" novalidate>
+      <div class="f"><label for="tn">Team name</label><input id="tn" type="text" required></div>
+      <div class="f"><label for="tc">Captain name</label><input id="tc" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="te">Email</label><input id="te" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="tp">Phone</label><input id="tp" type="tel" autocomplete="tel"></div>
+      <button type="submit">Register team</button>
+      <p class="perr" id="terr" role="alert"></p>
+    </form>
+  </section>
+  <section class="tp" data-tp="cp:guest">
+    <form class="pf" id="cf-guest" novalidate>
+      <div class="f"><label for="gn">Name</label><input id="gn" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="ge">Email</label><input id="ge" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="gp">Phone</label><input id="gp" type="tel" autocomplete="tel"></div>
+      <button type="submit">RSVP</button>
+      <p class="perr" id="gerr" role="alert"></p>
+    </form>
+  </section>
+  <div class="pdone" id="cdone" role="status"></div>
+</main>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="n" id="lbn" tabindex="-1" aria-live="polite"></button>
+  <button class="x" id="lbx">Close</button>
+  <img id="lbi" alt="">
+  <button class="pv" id="lbp" aria-label="Previous photo">Prev</button>
+  <button class="nx" id="lbnx" aria-label="Next photo">Next</button>
+</div>
+
+
+<style>
+.hero{position:relative;height:100svh;background:#000;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;z-index:0}
+.hero .bg.prev{opacity:1;z-index:1}
+.hero .bg.on{opacity:1;z-index:2;transition:opacity 2.8s ease-in-out}
+@media(min-width:900px){.hero .bg{object-fit:contain}}
+
+.brand{position:absolute;z-index:5;left:max(5vw,16px);right:max(5vw,16px);bottom:max(36px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.1) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.88) 55%,#000 78%)}
+.hero{height:100vh;height:var(--vh,100svh)}
+.brand img{width:min(58vw,340px);filter:invert(1) drop-shadow(0 0 2px rgba(0,0,0,.8)) drop-shadow(0 2px 6px rgba(0,0,0,.8)) drop-shadow(0 4px 18px rgba(0,0,0,.75)) drop-shadow(0 8px 50px rgba(0,0,0,.7))}
+.brand .line{text-shadow:0 0 2px rgba(0,0,0,.8),0 1px 4px rgba(0,0,0,.8),0 2px 12px rgba(0,0,0,.75),0 4px 30px rgba(0,0,0,.7),0 6px 50px rgba(0,0,0,.65);margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.brand .btn{display:inline-block;text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:400;padding:15px 30px;border:1px solid #fff;border-radius:3px;background:rgba(0,0,0,.75);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 6px 40px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.brand .btn:hover{background:#fff;color:#000}
+.brand .alt{display:inline-block;text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:400;padding-bottom:3px;border-bottom:1px solid #fff}
+.brand .btn:focus-visible,.brand .alt:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.cupcta{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.6);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.cupcta .line{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.cupcta .go2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;text-decoration:none;padding-bottom:3px;border-bottom:1px solid #fff;white-space:nowrap}
+.cupcta .go2:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.brand .alts{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+</style>
+<section class="hero" data-home id="home" aria-label="The Street Collective">
+  <img class="bg on" style="object-position:50% 75%" src="img/hero.jpg" alt="Player in a blue vintage Japan jersey holding a ball on a night court" fetchpriority="high">
+  <div class="brand">
+    <p class="wm">The Street Collective</p>
+    <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
+  </div>
+
+</section>
+
+<style>
+:root{--g:12px;--nav:64px}@media(min-width:900px){:root{--g:20px;--nav:76px}}
+html{scroll-padding-top:var(--nav)}
+.hero{margin:calc(var(--nav) + var(--g)) var(--g) var(--g);height:calc(100vh - var(--nav) - var(--g)*2);height:calc(var(--vh,100svh) - var(--nav) - var(--g)*2)}
+.tiles{display:grid;gap:var(--g);padding:0 var(--g) var(--g)}
+.tile{position:relative;overflow:hidden;color:#fff;text-decoration:none;display:block}
+.tile img{width:100%;height:auto;will-change:transform}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
+.tile .txt{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:max(40px,env(safe-area-inset-bottom))}
+.tile h2{margin:0 0 10px;font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(40px,11vw,64px);line-height:1}
+.tile p{margin:0 0 22px;max-width:26em;color:var(--mute);font-size:17px}
+.go{display:inline-block;padding-bottom:4px;border-bottom:1px solid #fff}
+.tile h2.one{white-space:nowrap;font-size:min(7.2vw,64px)}
+.tile.sm img{aspect-ratio:4/5;object-fit:cover}
+@media(min-width:900px){.tile.sm img{aspect-ratio:3/2}}
+.gos{display:flex;gap:28px;flex-wrap:wrap}.gos .go{color:inherit;text-decoration:none}
+</style>
+<div class="tiles" data-home>
+  <a class="tile" href="#collective">
+    <img src="img/p4.jpg" alt="Friends in vintage US soccer kits at a bar" loading="lazy" style="object-position:72% 50%">
+    <div class="txt"><h2>Collective</h2><p>Shot in San Diego, CA.</p><span class="go cap">See the collective</span></div>
+  </a>
+  <div class="tile sm" id="pickup-s">
+    <img src="img/p5.jpg" alt="Player pointing back on a lit court at night" loading="lazy" style="object-position:45% 50%">
+    <div class="txt"><h2>Pickup</h2><p>Free street soccer every Monday and Wednesday.</p><div class="gos"><a class="go cap" href="#pickup" data-tab="pk:signup">Sign up</a></div></div>
+  </div>
+  <div class="tile sm">
+    <img src="img/cup.jpg" alt="Players in green bibs on a court at golden hour under palm trees" loading="lazy" style="object-position:50% 72%">
+    <div class="txt"><h2 class="one">Collective Cup I</h2><p>Block party meets street tournament.</p><div class="gos"><a class="go cap" href="#cup" data-tab="cp:team">Register a team</a><a class="go cap" href="#cup" data-tab="cp:guest">RSVP as guest</a></div></div>
+  </div>
+</div>
+
+<style>
+.foot{border-top:1px solid rgba(255,255,255,.85);padding:56px max(5vw,16px) max(40px,env(safe-area-inset-bottom));background:#000}
+.foot{display:flex;align-items:flex-start;gap:clamp(28px,8vw,72px)}
+.foot img{flex:none;height:clamp(40px,11vw,64px);width:auto;margin:0}
+.cols{margin-left:auto;display:flex;flex-direction:column;gap:28px;text-align:right}
+@media(min-width:700px){.cols{flex-direction:row;gap:clamp(36px,6vw,80px)}}
+.cols p{margin:4px 0;color:var(--mute)}
+.cols .cap{color:#fff;margin-bottom:10px}
+.cols a{text-decoration:none}
+.cols a:hover{color:#fff}
+.small{margin:48px 0 0;font-size:13px;color:rgba(255,255,255,.5)}
+.hero .brand{align-items:center;text-align:center;gap:18px;left:max(7vw,28px);right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+.brand .wm{white-space:nowrap;margin:0;font-size:clamp(13px,3.7vw,19px);font-weight:300;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;text-shadow:0 0 2px rgba(0,0,0,.8),0 1px 4px rgba(0,0,0,.8),0 2px 12px rgba(0,0,0,.75),0 4px 30px rgba(0,0,0,.7),0 6px 50px rgba(0,0,0,.65)}
+.brand .btn{padding:12px 22px;font-size:11px}
+@media(min-width:900px){.hero .brand{left:max(5vw,16px);right:max(5vw,16px);align-items:center;text-align:center}}
+.hero .bts{display:flex;gap:12px;justify-content:center}
+.hero .brand .wm{text-shadow:0 0 2px #000,0 0 6px rgba(0,0,0,.95),0 1px 4px #000,0 2px 14px rgba(0,0,0,.95),0 4px 30px rgba(0,0,0,.9),0 6px 60px rgba(0,0,0,.85),0 10px 90px rgba(0,0,0,.8)}
+.hero .brand .btn{background:rgba(0,0,0,.82);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 4px 24px rgba(0,0,0,.95),0 10px 60px rgba(0,0,0,.9)}
+.hero .brand .btn:hover{background:#fff}
+.hero .bts{display:grid;grid-template-columns:1fr 1fr}.hero .bts .btn{text-align:center;white-space:nowrap}
+.hero .brand{left:0;right:0}.hero .brand .wm{font-size:clamp(15px,5.2vw,30px);letter-spacing:.26em;margin-right:-.26em}
+.hero .brand{left:32px;right:32px}.hero .brand .wm{font-size:clamp(14px,4.5vw,28px)}.hero .bts{width:min(100%,340px)}
+@media(min-width:900px){.hero .brand{left:0;right:0}}
+.hero .brand{left:20px;right:20px}.hero .bts{width:min(100%,380px);gap:10px}.hero .brand .btn{padding:12px 6px;letter-spacing:.14em;font-size:10.5px}
+@media(min-width:900px){.hero .brand{left:0;right:0}.hero .brand .btn{letter-spacing:.18em;font-size:11px}}
+@media(max-width:350px){.hero .brand .btn{font-size:9.5px;letter-spacing:.1em}}
+.hero .brand{top:58%}
+@media(max-width:899px){.hero .bts{width:min(100%,290px);gap:8px}.hero .brand .btn{padding:9px 4px;font-size:9.5px;letter-spacing:.12em;border-radius:2px}}
+@media(max-width:350px){.hero .brand .btn{font-size:8.5px;letter-spacing:.08em}}
+</style>
+<footer class="foot">
+  <img src="img/mono.png" alt="The Street Collective">
+  <div class="cols">
+    <div><p class="cap">Pickup</p><p>Monday and Wednesday</p></div>
+    <div><p class="cap">Collective Cup I</p><p>Every three months</p><p>Next: Sat, Jan 23</p></div>
+    <div><p class="cap">Follow</p><p><a href="https://www.instagram.com/" rel="noopener">Instagram</a></p></div>
+  </div>
+</footer>
+
+<script>
+{
+
+const photos=[
+  {k:"p9",r:1.5,w:100,m:0,a:"start",alt:"Three friends sitting against a concrete wall courtside"},
+  {k:"h1",r:1.473,w:100,m:0,a:"end",alt:"Player hugging herself against the cold on a night court"},
+  {k:"p7",r:.663,w:100,m:0,a:"start",alt:"Friends in Arsenal scarves and a Sega kit in a living room"},
+  {k:"h3",r:1.509,w:100,m:0,a:"end",alt:"Player in an orange jersey sitting with a dog on the court"},
+  {k:"p10",r:1.5,w:100,m:0,a:"end",alt:"Two players in pink bibs giving thumbs up on a blue court"},
+  {k:"p6",r:.663,w:100,m:0,a:"end",alt:"Friends kicking a ball on the beach at dusk"},
+  {k:"p8",r:.663,w:100,m:0,a:"center",alt:"Two friends in Arsenal and Spain kits in a kitchen"},
+  {k:"h4",r:1.508,w:100,m:0,a:"start",alt:"Player in a blue vintage Japan jersey holding a ball"},
+  {k:"p11",r:1.5,w:100,m:0,a:"center",alt:"Player in a green bib at sunset with palm trees"},
+  {k:"p4",r:.662,w:100,m:0,a:"start",alt:"Friends in vintage US soccer kits at a bar"},
+  {k:"p1",r:.662,w:100,m:0,a:"end",alt:"Friends in Arsenal scarves and kit on a couch"},
+  {k:"h2",r:1.509,w:100,m:0,a:"center",alt:"Player in a vintage Kappa top holding a yellow ball"},
+  {k:"p2",r:1.509,w:100,m:0,a:"start",alt:"Player juggling a yellow ball on a court"},
+  {k:"h5",r:1.623,w:100,m:0,a:"center",alt:"Player in a white jacket against a chain-link fence at night"},
+  {k:"p5",r:1.464,w:100,m:0,a:"start",alt:"Player pointing back on a lit court at night"}
+];
+const album=document.getElementById("album");
+const offs=[0,0,0,0];
+let lastN=0;const rvio=new IntersectionObserver(es=>{let j=0;es.forEach(e=>{if(e.isIntersecting){const t=e.target;rvio.unobserve(t);setTimeout(()=>requestAnimationFrame(()=>t.classList.add("in")),100+(j++)*130);}});},{threshold:.15,rootMargin:"0px 0px -10% 0px"});
+function layout(){
+  const wdt=album.clientWidth||innerWidth,n=wdt<1100?2:3;
+  if(n===lastN&&album.children.length)return;lastN=n;
+  const gap=parseFloat(getComputedStyle(album).columnGap)||16,cw=(wdt-gap*(n-1))/n;
+  const cols=Array.from({length:n},(_,i)=>({h:offs[i],el:document.createElement("div")}));
+  cols.forEach((c,i)=>{c.el.className="acol";c.el.style.paddingTop=offs[i]+"px";});
+  photos.forEach((p,i)=>{
+    const c=cols.reduce((a,b)=>b.h<a.h?b:a);
+    const b=document.createElement("button");b.className="shot rv";b.type="button";
+    b.style.width=p.w+"%";b.style.alignSelf="flex-"+p.a;b.style.marginTop=p.m+"px";b.setAttribute("aria-label","Open photo: "+p.alt);
+    const im=document.createElement("img");im.src="img/t/"+p.k+".jpg";im.alt=p.alt;im.loading=i<4?"eager":"lazy";im.width=900;im.height=Math.round(900*p.r);
+    b.appendChild(im);b.addEventListener("click",()=>openLb(i,b));c.el.appendChild(b);
+    c.h+=cw*p.r+24;
+  });
+  album.replaceChildren(...cols.map(c=>c.el));void album.offsetHeight;album.querySelectorAll(".shot").forEach(b=>rvio.observe(b));
+}
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(layout,150);});
+
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbn=document.getElementById("lbn");
+let cur=0,opener=null;
+function show(i){cur=(i+photos.length)%photos.length;const p=photos[cur];lbi.src="img/"+p.k+".jpg";lbi.alt=p.alt;lbn.textContent=(cur+1)+" / "+photos.length;}
+function openLb(i,from){opener=from;show(i);lb.classList.add("open");document.body.style.overflow="hidden";document.getElementById("lbx").focus();}
+function closeLb(){lb.classList.remove("open");document.body.style.overflow="";if(opener)opener.focus();}
+document.getElementById("lbx").addEventListener("click",closeLb);
+lbi.addEventListener("click",closeLb);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb();});
+document.getElementById("lbp").addEventListener("click",()=>show(cur-1));
+document.getElementById("lbnx").addEventListener("click",()=>show(cur+1));
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1);});
+let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1));},{passive:true});
+
+
+const sess=[];{const d=new Date();d.setHours(0,0,0,0);for(let n=0;sess.length<3&&n<14;n++){const x=new Date(d);x.setDate(d.getDate()+n);if(x.getDay()===1||x.getDay()===3)sess.push(x);}}
+const fmt=x=>x.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+const key=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const nx=document.getElementById("nxt");if(nx&&sess[0])nx.textContent=fmt(sess[0]);
+document.getElementById("pfopts").innerHTML=sess.map((x,i)=>`<label class="opt"><input type="radio" name="s" value="${key(x)}"${i?"":" checked"}><span>${fmt(x)}${i?"":"<i style='font-style:normal;opacity:.7'>Next</i>"}</span></label>`).join("");
+const okMail=v=>/^\S+@\S+\.\S+$/.test(v);
+const shortName=n=>{const p=n.trim().split(/\s+/);return p[0]+(p[1]?" "+p[1][0].toUpperCase()+".":"");};
+
+/* tabs */
+const tabState={pk:"signup",cp:"team"};
+function setTab(g,n){tabState[g]=n;document.querySelectorAll('.tabs[data-g="'+g+'"] button').forEach(b=>{const on=b.dataset.tab===g+":"+n;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  document.querySelectorAll('.tp[data-tp^="'+g+':"]').forEach(p=>p.classList.toggle("on",p.dataset.tp===g+":"+n));}
+setTab("pk","signup");setTab("cp","team");
+document.querySelectorAll("[data-tab]").forEach(el=>el.addEventListener("click",()=>{const[g,n]=el.dataset.tab.split(":");setTab(g,n);}));
+
+/* live data (shared database when the page can reach it) */
+let DB=null,UID=null,SIGN=[],live=false;
+function rosters(){const box=document.getElementById("rosters");box.replaceChildren();
+  const h=document.createElement("p");h.className="rt";h.innerHTML="<span>Who's in</span>";box.appendChild(h);
+  if(!live){const p=document.createElement("p");p.className="stat";p.textContent=DB===null&&loaded?"Live roster opens soon.":"Loading roster…";box.appendChild(p);return;}
+  sess.forEach(x=>{const k=key(x),names=SIGN.filter(p=>p.sessions&&p.sessions[k]).map(p=>String(p.name||"")).filter(Boolean).sort();
+    const sec=document.createElement("div");sec.className="rs";
+    const t=document.createElement("p");t.className="rt";const a1=document.createElement("span");a1.textContent=fmt(x);const a2=document.createElement("span");a2.textContent=names.length+(names.length===1?" signed up":" signed up");t.append(a1,a2);sec.appendChild(t);
+    if(!names.length){const p=document.createElement("p");p.className="none";p.textContent="No one yet";sec.appendChild(p);}
+    else{const ul=document.createElement("ul");names.forEach(n=>{const li=document.createElement("li");li.textContent=n;ul.appendChild(li);});sec.appendChild(ul);}
+    box.appendChild(sec);});}
+let loaded=false;
+rosters();
+(async()=>{try{
+  if(typeof claude==="undefined"){loaded=true;rosters();return;}
+  const u=await claude.use("user"),d=await claude.use("db");
+  if(!u||!d){loaded=true;rosters();return;}
+  DB=d;UID=await u.id();
+  const guard=setTimeout(()=>{loaded=true;rosters();},10000);
+  DB.collection("signups").onSnapshot(s=>{clearTimeout(guard);SIGN=s.docs.map(x=>x.data());live=true;loaded=true;rosters();},()=>{loaded=true;rosters();});
+}catch(e){loaded=true;rosters();}})();
+
+const cdone=t=>{const o=document.getElementById("cdone");o.style.display="block";o.textContent=t;document.querySelector(".tabs[data-g=cp]").style.display="none";document.querySelectorAll('.tp[data-tp^="cp:"]').forEach(p=>p.classList.remove("on"));};
+const fail=(id,m)=>{document.getElementById(id).textContent=m||"Couldn't save that right now. Try again soon.";};
+async function mergeDoc(path,patch){const r=DB.doc(path),s=await r.get(),cur=s.exists?s.data():{};await r.set({...cur,...patch});}
+
+document.getElementById("pf").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,n=f.pn.value.trim(),m=f.pe.value.trim();fail("perr","");
+  if(!n){f.pn.focus();return;}if(!okMail(m)){f.pe.focus();return;}
+  if(!DB){fail("perr","Signups aren't open yet.");return;}
+  const k=f.querySelector("input[name=s]:checked").value;
+  try{const r=DB.doc("signups/"+UID),s=await r.get(),cur=s.exists?s.data():{};
+    await r.set({name:shortName(n),sessions:{...(cur.sessions||{}),[k]:true},updated:Date.now()});
+    await DB.doc("contacts/"+UID).set({name:n,email:m,phone:f.pp.value.trim(),updated:Date.now()});
+    f.style.display="none";const o=document.getElementById("pdone");o.style.display="block";const sd=sess.find(x=>key(x)===k);o.textContent="You're in, "+n.split(" ")[0]+". "+fmt(sd)+".";
+  }catch(err){fail("perr");}});
+
+document.getElementById("cf-team").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.tn.value.trim();fail("terr","");
+  if(!t){f.tn.focus();return;}if(!f.tc.value.trim()){f.tc.focus();return;}if(!okMail(f.te.value.trim())){f.te.focus();return;}
+  if(!DB){fail("terr","Registration isn't open yet.");return;}
+  try{await mergeDoc("cup/"+UID,{team:{name:t,captain:f.tc.value.trim(),email:f.te.value.trim(),phone:f.tp.value.trim(),at:Date.now()}});cdone(t+" is registered. Collective Cup I, Jan 23rd.");}catch(err){fail("terr");}});
+
+document.getElementById("cf-guest").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,n=f.gn.value.trim();fail("gerr","");
+  if(!n){f.gn.focus();return;}if(!okMail(f.ge.value.trim())){f.ge.focus();return;}
+  if(!DB){fail("gerr","RSVPs aren't open yet.");return;}
+  try{await mergeDoc("cup/"+UID,{guest:{name:n,email:f.ge.value.trim(),phone:f.gp.value.trim(),at:Date.now()}});cdone("You're on the list, "+n.split(" ")[0]+". Collective Cup I, Jan 23rd.");}catch(err){fail("gerr");}});
+const tl=[...document.querySelectorAll(".tiles .tile")];
+const cl=v=>Math.max(0,Math.min(1,v)),ez=v=>v*v*(3-2*v);
+let tk=0;
+function tiles(){tk=0;const vh=innerHeight;let busy=0;tl.forEach(t=>{const r=t.getBoundingClientRect(),im=t.querySelector("img"),tx=t.querySelector(".txt");
+  const g=cl((vh*.95-r.top)/(vh*.85));t._c=t._c===undefined?g:t._c;const d=g-t._c;if(Math.abs(d)>.001){t._c+=d*.07;busy=1}else t._c=g;
+  const p=ez(t._c);
+  t.style.opacity=p;t.style.transform="translateY("+((1-p)*44)+"px)";
+  if(im)im.style.transform="scale("+(1.06-.06*p)+")";
+  if(tx)[...tx.children].forEach((c,i)=>{const u=ez(cl((p-.35-i*.16)/.5));c.style.opacity=u;c.style.transform="translateY("+((1-u)*22)+"px)";});});
+  if(busy)tk=requestAnimationFrame(tiles);}
+const tm=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(tm){addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(tiles);},{passive:true});addEventListener("resize",tiles);tiles();}
+const navLinks=[...document.querySelectorAll(".nav>a,.nav .ni>a:first-child")];
+document.querySelectorAll(".ni").forEach(n=>{n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.add("shut");if(document.activeElement)document.activeElement.blur();}});n.addEventListener("mouseleave",()=>n.classList.remove("shut"));});
+function route(){const c=location.hash==="#collective",p=location.hash==="#pickup",u=location.hash==="#cup";document.body.classList.toggle("col",c);document.body.classList.toggle("pk",p);document.body.classList.toggle("cp",u);if(tm&&!c&&!p&&!u)requestAnimationFrame(tiles);
+  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===(c?"#collective":p?"#pickup":u?"#cup":"#home")));
+  if(c)layout();}
+addEventListener("hashchange",()=>{document.body.classList.remove("vgo");void document.body.offsetWidth;document.body.classList.add("vgo");route();if(!location.hash||location.hash==="#home"||location.hash==="#collective"||location.hash==="#pickup"||location.hash==="#cup")scrollTo(0,0);});
+route();
+const fit=()=>document.documentElement.style.setProperty("--vh",innerHeight+"px");
+fit();addEventListener("resize",fit);
+const top=document.getElementById("top"),hero=document.getElementById("home");
+const io=new IntersectionObserver(([e])=>top.classList.toggle("past",!e.isIntersecting),{threshold:.15});io.observe(hero);
+}
+</script>
+</body>
+</html>

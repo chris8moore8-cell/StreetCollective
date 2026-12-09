@@ -326,6 +326,8 @@ html{scroll-padding-top:var(--nav)}
 @media(max-width:899px){.hero .bts{width:min(100%,290px);gap:8px}.hero .brand .btn{padding:9px 4px;font-size:9.5px;letter-spacing:.12em;border-radius:2px}}
 @media(max-width:350px){.hero .brand .btn{font-size:8.5px;letter-spacing:.08em}}
 .hero video.bg{object-position:50% 50%;transition:none}
+.hero video.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:blur(38px) brightness(.62) saturate(1.1);transform:scale(1.25)}
+.hero video.bg{z-index:2}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">
@@ -476,6 +478,7 @@ fit();addEventListener("resize",fit);
 const top=document.getElementById("top"),hero=document.getElementById("home");
 const io=new IntersectionObserver(([e])=>top.classList.toggle("past",!e.isIntersecting),{threshold:.15});io.observe(hero);
 }
+{const v=document.getElementById("hv");if(v&&innerWidth>=900){const f=document.createElement("video");f.className="fill";f.src="img/hero.mp4";f.muted=true;f.loop=true;f.playsInline=true;f.autoplay=true;f.setAttribute("aria-hidden","true");f.tabIndex=-1;v.parentNode.insertBefore(f,v);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=f.play();if(p&&p.catch)p.catch(()=>{});}}}
 {const v=document.getElementById("hv");if(v){v.muted=true;if(matchMedia("(prefers-reduced-motion: reduce)").matches)v.pause();else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}}
 </script>
 </body>

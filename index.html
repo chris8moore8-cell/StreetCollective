@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Street Collective</title>
+<meta name="description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://streetcollective.co/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Street Collective">
+<meta property="og:title" content="The Street Collective">
+<meta property="og:description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta property="og:url" content="https://streetcollective.co/">
+<meta property="og:image" content="https://streetcollective.co/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Street Collective">
+<meta name="twitter:description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta name="twitter:image" content="https://streetcollective.co/img/og.jpg">
 <meta name="claude:search" content="Home page for a street soccer collective. A fixed top bar with the menu, a Collective page that is a scattered photo album of film photos you can tap to enlarge, a full-screen film photo hero, with the brand's thin geometric logo and a Collective Cup I date line with a register-your-team button, followed by three full-width, full-height photo sections that link to free pickup sign-up, the collective, and the tournament. Minimal, light uppercase type in the style of a running-club brand site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,9 +275,9 @@ body:not(.col) #v-collective{display:none}
 <section class="hero" data-home id="home" aria-label="The Street Collective">
   <video class="bg on" id="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Player juggling a ball off a wall in San Diego"></video>
   <div class="brand">
-    <p class="wm">The Street<br class="mb"> Collective</p>
-    <p class="sub">Collective culture of street football</p>
+    <img class="lg" src="img/logo.png" alt="The Street Collective">
     <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
+    <p class="est">Est. 2026 San Diego CA</p>
   </div>
 
 </section>
@@ -339,6 +356,18 @@ html{scroll-padding-top:var(--nav)}
 .hero .brand .wm{white-space:normal;font-size:clamp(18px,5.4vw,24px);line-height:1.55;letter-spacing:.3em;margin-right:0}
 .hero .bts{display:grid;grid-template-columns:1fr;width:176px;gap:8px}
 }
+.hero .brand .lg{width:min(62vw,300px);filter:invert(1) drop-shadow(0 0 2px #000) drop-shadow(0 2px 8px rgba(0,0,0,.9)) drop-shadow(0 4px 24px rgba(0,0,0,.85)) drop-shadow(0 8px 60px rgba(0,0,0,.8))}
+@media(max-width:899px){.hero .brand .lg{width:min(58vw,250px)}}
+@media(min-width:900px){.hero .brand .lg{width:320px}}
+@media(max-width:899px){.hero .brand .sub{max-width:min(58vw,250px);line-height:1.7;font-size:10px}}
+.hero .brand{top:50%}
+@media(max-width:899px){.hero .brand{align-items:center}.hero .bts{grid-template-columns:1fr 1fr;width:min(58vw,250px);gap:8px}.hero .brand .btn{padding:9px 2px;font-size:9px;letter-spacing:.08em}}
+@media(max-width:350px){.hero .brand .btn{font-size:7.5px;letter-spacing:.04em}}
+.hero .brand .lg{filter:invert(1)!important}.hero .brand .btn{box-shadow:none!important;text-shadow:none}
+@media(max-width:899px){.hero .brand{left:20px!important;right:20px!important;align-items:center;text-align:center}}
+.hero .brand{top:56%}
+.hero .brand .lg{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.28)) drop-shadow(0 2px 18px rgba(0,0,0,.22))!important}
+.hero .brand .est{margin:-4px 0 0;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">

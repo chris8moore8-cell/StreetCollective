@@ -369,6 +369,13 @@ html{scroll-padding-top:var(--nav)}
 .hero .brand .lg{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.4)) drop-shadow(0 3px 20px rgba(0,0,0,.34)) drop-shadow(0 6px 40px rgba(0,0,0,.2))!important}
 .hero .brand .est{margin:-4px 0 0;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 .hero video::-webkit-media-controls,.hero video::-webkit-media-controls-start-playback-button,.hero video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+.hero{margin:0 0 var(--g)!important;height:100vh!important;height:var(--vh,100svh)!important}
+@media(min-width:900px){.hero .bg,.hero video.bg{object-fit:cover!important;object-position:50% 58%}}
+.hero video.fill{display:none!important}
+.top{transition:background .5s ease,border-color .5s ease}
+.top:not(.past){background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,0));border-bottom-color:transparent}
+body.col .top,body.pk .top,body.cp .top{background:#000;border-bottom-color:rgba(255,255,255,.85)}
+.hero::after{display:none!important}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">
@@ -519,7 +526,7 @@ fit();addEventListener("resize",fit);
 const top=document.getElementById("top"),hero=document.getElementById("home");
 const io=new IntersectionObserver(([e])=>top.classList.toggle("past",!e.isIntersecting),{threshold:.15});io.observe(hero);
 }
-{const v=document.getElementById("hv");if(v&&innerWidth>=900){const f=document.createElement("video");f.className="fill";f.src="img/hero.mp4";f.muted=true;f.loop=true;f.playsInline=true;f.autoplay=true;f.setAttribute("aria-hidden","true");f.tabIndex=-1;v.parentNode.insertBefore(f,v);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=f.play();if(p&&p.catch)p.catch(()=>{});}}}
+{const v=document.getElementById("hv");if(v&&innerWidth>=99999){const f=document.createElement("video");f.className="fill";f.src="img/hero.mp4";f.muted=true;f.loop=true;f.playsInline=true;f.autoplay=true;f.setAttribute("aria-hidden","true");f.tabIndex=-1;v.parentNode.insertBefore(f,v);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=f.play();if(p&&p.catch)p.catch(()=>{});}}}
 {const v=document.getElementById("hv");if(v){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 v.defaultMuted=true;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");
 const vids=()=>[v,...document.querySelectorAll("video.fill")];

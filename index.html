@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Street Collective</title>
-<meta name="description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta name="description" content="Community built around the culture of street futbol. Pickup. Tournaments. Fashion. Based in San Diego CA.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Street Collective">
 <meta property="og:title" content="The Street Collective">
-<meta property="og:description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta property="og:description" content="Community built around the culture of street futbol. Pickup. Tournaments. Fashion. Based in San Diego CA.">
 <meta property="og:url" content="https://streetcollective.co/">
 <meta property="og:image" content="https://streetcollective.co/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Street Collective">
-<meta name="twitter:description" content="Community built around the culture of street football. Pickup. Tournaments. Fashion. Based in San Diego CA.">
+<meta name="twitter:description" content="Community built around the culture of street futbol. Pickup. Tournaments. Fashion. Based in San Diego CA.">
 <meta name="twitter:image" content="https://streetcollective.co/img/og.jpg">
 <meta name="claude:search" content="Home page for a street soccer collective. A fixed top bar with the menu, a Collective page that is a scattered photo album of film photos you can tap to enlarge, a full-screen film photo hero, with the brand's thin geometric logo and a Collective Cup I date line with a register-your-team button, followed by three full-width, full-height photo sections that link to free pickup sign-up, the collective, and the tournament. Minimal, light uppercase type in the style of a running-club brand site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,6 +186,7 @@ body:not(.col) #v-collective{display:none}
 .pkl{position:absolute;inset:0;z-index:2;background:transparent;opacity:0;transition:opacity .6s ease}.pkl.on{opacity:1}
 .pkl.leaflet-container{background:#0a0a0a;font:400 10px Jost,sans-serif}
 .pkl .leaflet-control-attribution{background:rgba(0,0,0,.6);color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.04em}.pkl .leaflet-control-attribution a{color:rgba(255,255,255,.75)}
+.pkl .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.9) contrast(.95)}
 .pkl .leaflet-bar{border:1px solid rgba(255,255,255,.4);box-shadow:none;border-radius:0}.pkl .leaflet-bar a{background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;width:30px;height:30px;line-height:30px}.pkl .leaflet-bar a:hover{background:#fff;color:#000}
 .pkpin{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.5)}
 #v-collective .tabs{max-width:420px;margin:0 auto 44px}
@@ -357,7 +358,7 @@ body.sh .dd::before{background:rgba(0,0,0,.6)}
   <video class="bg on" id="hv" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" aria-label="Street soccer in San Diego"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="brand">
     <svg class="lg" viewBox="0 0 1000 322" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="500" y="40" font-size="30" textLength="112" lengthAdjust="spacing">THE</text><text x="500" y="244" font-size="250" textLength="1000" lengthAdjust="spacing">STREET</text><text x="500" y="314" font-size="40" textLength="760" lengthAdjust="spacing">COLLECTIVE</text></svg>
-    <p class="stmt"><span class="s1">built around the culture of street football.</span><span class="s2">pickup &middot; tournaments &middot; streetwear</span></p>
+    <p class="stmt"><span class="s1">built around the culture of street futbol.</span><span class="s2">pickup &middot; tournaments &middot; lifestyle</span></p>
     <p class="est">Est. 2026 San Diego CA</p>
   </div>
 
@@ -552,7 +553,7 @@ const PICKUP={name:"1008 Santa Clara Pl",addr:"1008 Santa Clara Pl, San Diego, C
 const fb=document.getElementById("pkfb");fb.style.cursor="pointer";fb.addEventListener("click",()=>window.open(u,"_blank","noopener"));
 const ls=document.createElement("script");ls.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
 ls.onload=()=>{try{const el=document.getElementById("pkl"),m=L.map(el,{center:[PICKUP.lat,PICKUP.lng],zoom:16,scrollWheelZoom:false,dragging:!L.Browser.mobile,attributionControl:true});
-let ok=0,bad=0;const t=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(m);
+let ok=0,bad=0;const t=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"origin",attribution:"&copy; OpenStreetMap contributors"}).addTo(m);
 t.on("tileload",()=>{if(!ok++)el.classList.add("on");});t.on("tileerror",()=>{if(++bad>4&&!ok){m.remove();el.remove();}});
 L.marker([PICKUP.lat,PICKUP.lng],{icon:L.divIcon({className:"",html:'<div class="pkpin"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(m).on("click",()=>window.open(u,"_blank","noopener"));
 setTimeout(()=>m.invalidateSize(),400);}catch(e){}};document.head.appendChild(ls);}

@@ -259,6 +259,25 @@ body.sh .dd::before{background:rgba(0,0,0,.6)}
 .cpick input:checked+span{border-color:#fff;background:#fff;color:#000}
 .cpick input:focus-visible+span{outline:1px solid #fff;outline-offset:3px}
 .cf{display:none}.cf.on{display:block}
+.fmt .steps{list-style:none;margin:0 0 36px;padding:0}
+.fmt .steps li{display:flex;gap:22px;padding:22px 0;border-top:1px solid rgba(255,255,255,.35)}
+.fmt .steps li:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.fmt .steps li>b{flex:none;width:2.2em;font-weight:200;font-size:clamp(34px,10vw,48px);line-height:1;opacity:.9}
+.fmt .steps h4{margin:2px 0 8px;font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.fmt .steps p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.fmt .prize{position:relative;margin:0 0 36px;padding:34px 24px;text-align:center;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+.fmt .prize i{display:block;font-style:normal;font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.fmt .prize b{display:block;margin:14px 0 12px;font-weight:200;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(26px,7.6vw,44px);line-height:1;white-space:nowrap}
+.fmt .prize p{margin:0 auto;max-width:24em;color:var(--mute);font-size:15px;line-height:1.55}
+.fmt .go2.gb.gtop{margin:0 0 36px}.fmt .steps.nonum li{display:block}.fmt .go2.gb{margin-top:28px;text-align:center}
+.tfig{position:relative;margin:0 0 28px;overflow:hidden}
+.tfig img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
+.tfig::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 52%,rgba(0,0,0,.78))}
+.tfig::after{content:"";position:absolute;inset:10px;z-index:2;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.tfig figcaption{position:absolute;z-index:3;left:24px;right:24px;bottom:26px;text-align:left}
+.tfig h3{margin:0 0 8px;font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(22px,6.2vw,32px);line-height:1}
+.tfig p{margin:0;color:rgba(255,255,255,.78);font-size:15px;line-height:1.5}
+.tfig+.gst{margin-top:0}.tfig+.gst .lead{display:none}
 </style>
 <main id="v-cup">
   <h1>Collective Cup I<br>Saturday, January 23rd</h1>
@@ -268,24 +287,36 @@ body.sh .dd::before{background:rgba(0,0,0,.6)}
     <button type="button" role="tab" data-tab="cp:guest">RSVP as guest</button>
   </div>
   <section class="tp fmt" data-tp="cp:format">
-    <p class="lead">A block party built around street soccer. DJ, coffee, drinks. Bring friends, players or not.</p>
+    <figure class="tfig"><img src="img/cup.jpg" alt="Players in green bibs on a court at golden hour under palm trees" loading="eager" style="object-position:50% 70%"><figcaption><h3>Collective Cup I</h3><p>A block party built around street soccer. DJ, coffee, drinks. Bring friends, players or not.</p></figcaption></figure>
     <div class="strip" aria-label="9 teams, 3 groups, 6 advance, 1 champion"><div><b>9</b><i>Teams</i></div><div><b>3</b><i>Groups</i></div><div><b>6</b><i>Advance</i></div><div><b>1</b><i>Champion</i></div></div>
+    <ol class="steps">
+      <li><b>01</b><div><h4>Group stage</h4><p>Nine teams, three groups of three. King of the court. Everybody plays.</p></div></li>
+      <li><b>02</b><div><h4>Earn it</h4><p>3 points for a win, 1 for a tie, 0 for a loss. Level on points? Goal difference, then head to head.</p></div></li>
+      <li><b>03</b><div><h4>Move on</h4><p>Top 2 from every group go through. Six teams left standing.</p></div></li>
+      <li><b>04</b><div><h4>Knockout</h4><p>Head to head. Top two seeds skip the first round. One team walks out with the jersey.</p></div></li>
+    </ol>
+    <div class="prize"><i>The prize</i><b>Collective #1</b><p>A custom Nike Street Collective jersey, tagged by the Cup it was won. New kit every tournament.</p></div>
     <div class="row"><span>Date</span><span>Saturday, January 23rd</span></div>
     <div class="row"><span>Teams</span><span>Five a side</span></div>
-    <div class="row"><span>Groups</span><span>3 groups of 3, king of the court</span></div>
-    <div class="row"><span>Points</span><span>3 for a win, 1 for a tie, 0 for a loss</span></div>
-    <div class="row"><span>Advance</span><span>Top 2 from each group</span></div>
-    <div class="row"><span>Knockout</span><span>Six teams, head to head. Top two seeds skip the first round.</span></div>
-    <div class="row"><span>Tiebreak</span><span>Goal difference, then head to head</span></div>
     <div class="row"><span>Price</span><span>$20 a person, $100 a team</span></div>
-    <div class="row"><span>Prize</span><span>Custom Nike Street Collective jersey, tagged Collective #1</span></div>
-    <p class="lead small2">Not for profit. Every dollar goes to the kits and the day. A new kit every Cup, numbered by the tournament it was won.</p>
+    <p class="lead small2">Not for profit. Every dollar goes to the kits and the day.</p>
+    <a class="go2 gb" href="#cup" data-tab="cp:team">Register a team</a>
   </section>
   <section class="tp" data-tp="cp:team">
+    <figure class="tfig"><img src="img/team.jpg" alt="Players in Street Slam jerseys at the court" loading="eager"><figcaption><h3>Bring your five</h3><p>Teams of five. $100 a team. Captains register the squad here.</p></figcaption></figure>
     <div class="gst"><p class="lead">Teams of five. $100 a team. Captains register the squad here.</p><a class="go2 gb" id="gtm" href="https://docs.google.com/forms/d/e/1FAIpQLScPuf_ZiHpfDLBCTBQMV2VdBGkB3d81vm-YNq6p_iNGaqyDYA/viewform" target="_blank" rel="noopener">Register a team</a></div>
   </section>
-  <section class="tp" data-tp="cp:guest">
-    <div class="gst"><p class="lead">Coming to watch, eat and hang? RSVP on Partiful so we know you're coming.</p><a class="go2 gb" id="gpf" href="https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f" target="_blank" rel="noopener">RSVP on Partiful</a></div>
+  <section class="tp fmt" data-tp="cp:guest">
+    <figure class="tfig"><img src="img/p9.jpg" alt="Friends sitting against a court wall watching the games" loading="eager" style="object-position:50% 45%"><figcaption><h3>Come hang</h3><p>No team needed. Watch the games, drink, hang out.</p></figcaption></figure>
+    <a class="go2 gb gtop" id="gpf" href="https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f" target="_blank" rel="noopener">RSVP on Partiful</a>
+    <ol class="steps nonum">
+      <li><div><h4>Music</h4><p>Local DJs on the court.</p></div></li>
+      <li><div><h4>Drinks</h4><p>Alcohol provided until it's gone. BYOB is encouraged.</p></div></li>
+    </ol>
+    <div class="row"><span>Date</span><span>Saturday, January 23rd</span></div>
+    <div class="row"><span>Cost</span><span>Free</span></div>
+        <p class="lead small2">RSVP on Partiful so we know you're coming. It's a public court, so everything is at your own risk.</p>
+    
   </section>
   <div class="pdone" id="cdone" role="status"></div>
 </main>
@@ -326,7 +357,7 @@ body.sh .dd::before{background:rgba(0,0,0,.6)}
   <video class="bg on" id="hv" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" aria-label="Street soccer in San Diego"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="brand">
     <svg class="lg" viewBox="0 0 1000 322" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="500" y="40" font-size="30" textLength="112" lengthAdjust="spacing">THE</text><text x="500" y="244" font-size="250" textLength="1000" lengthAdjust="spacing">STREET</text><text x="500" y="314" font-size="40" textLength="760" lengthAdjust="spacing">COLLECTIVE</text></svg>
-    <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
+    <p class="stmt"><span class="s1">built around the culture of street football.</span><span class="s2">pickup &middot; tournaments &middot; streetwear</span></p>
     <p class="est">Est. 2026 San Diego CA</p>
   </div>
 
@@ -338,7 +369,7 @@ html{scroll-padding-top:var(--nav)}
 .hero{margin:calc(var(--nav) + var(--g)) var(--g) var(--g);height:calc(100vh - var(--nav) - var(--g)*2);height:calc(var(--vh,100svh) - var(--nav) - var(--g)*2)}
 .tiles{display:grid;gap:var(--g);padding:0 var(--g) var(--g)}
 .tile{position:relative;overflow:hidden;color:#fff;text-decoration:none;display:block}
-.tile img{width:100%;height:auto;will-change:transform}
+.tile img{width:100%;height:auto;will-change:transform;aspect-ratio:1600/1060;object-fit:cover}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
 .tile .txt{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:max(40px,env(safe-area-inset-bottom))}
 .tile h2{margin:0 0 10px;font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(40px,11vw,64px);line-height:1}
@@ -350,14 +381,14 @@ html{scroll-padding-top:var(--nav)}
 .gos{display:flex;gap:28px;flex-wrap:wrap}.gos .go{color:inherit;text-decoration:none}
 </style>
 <div class="tiles" data-home>
-  <a class="tile" href="#collective">
-    <img src="img/p4.jpg" alt="Friends in vintage US soccer kits at a bar" loading="lazy" style="object-position:72% 50%">
-    <div class="txt"><h2>Gallery</h2><p>Shot in San Diego, CA.</p><span class="go cap">See the gallery</span></div>
-  </a>
   <div class="tile sm" id="pickup-s">
     <img src="img/p5.jpg" alt="Player pointing back on a lit court at night" loading="lazy" style="object-position:45% 50%">
     <div class="txt"><h2>Pickup</h2><p>Free street soccer every Monday and Wednesday.</p><div class="gos"><a class="go cap" href="#pickup" data-tab="pk:signup">Sign up</a></div></div>
   </div>
+  <a class="tile" href="#collective">
+    <img src="img/p4.jpg" alt="Friends in vintage US soccer kits at a bar" loading="eager" style="object-position:72% 50%">
+    <div class="txt"><h2>Gallery</h2><p>Shot in San Diego, CA.</p><span class="go cap">See the gallery</span></div>
+  </a>
   <div class="tile sm">
     <img src="img/cup.jpg" alt="Players in green bibs on a court at golden hour under palm trees" loading="lazy" style="object-position:50% 72%">
     <div class="txt"><h2 class="one">Collective Cup I</h2><p>Block party meets street tournament.</p><div class="gos"><a class="go cap" href="#cup" data-tab="cp:team">Register a team</a><a class="go cap" href="#cup" data-tab="cp:guest">RSVP as guest</a></div></div>
@@ -431,6 +462,13 @@ body.col .top,body.pk .top,body.cp .top{background:#000;border-bottom-color:rgba
 .top:not(.past) .dd::before{background:rgba(0,0,0,.16)}
 body.col .dd,body.pk .dd,body.cp .dd{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(255,255,255,.85)}
 body.col .dd::before,body.pk .dd::before,body.cp .dd::before{background:rgba(0,0,0,.6)}
+.hero .stmt{margin:26px auto 0;max-width:34em;text-align:center;color:#fff;font-weight:300;text-transform:uppercase;font-size:clamp(10px,2.9vw,13px);letter-spacing:.24em;line-height:2;text-shadow:0 1px 8px rgba(0,0,0,.55),0 2px 22px rgba(0,0,0,.4)}
+.hero .stmt{text-wrap:balance}
+@media(min-width:760px){.hero .stmt{max-width:none;white-space:nowrap}}
+.hero .stmt{text-transform:none;letter-spacing:.01em;font-weight:200;font-size:clamp(19px,5.4vw,30px);line-height:1.3;max-width:19em;margin-top:12px}
+.hero .stmt span{display:block}
+.hero .stmt .s2{margin-top:14px;font-weight:300;font-size:.5em;letter-spacing:.2em;opacity:.9}
+@media(min-width:760px){.hero .stmt{white-space:normal;max-width:24em;font-size:clamp(24px,2.3vw,32px)}}
 </style>
 <footer class="foot">
   <svg class="mk" viewBox="0 0 120 60" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="24" y="46" font-size="52">S</text><rect x="59.5" y="2" width="1" height="56"/><text x="96" y="46" font-size="52">C</text></svg>

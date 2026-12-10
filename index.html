@@ -273,7 +273,7 @@ body:not(.col) #v-collective{display:none}
 .brand .alts{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 </style>
 <section class="hero" data-home id="home" aria-label="The Street Collective">
-  <video class="bg on" id="hv" src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Player juggling a ball off a wall in San Diego"></video>
+  <video class="bg on" id="hv" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" aria-label="Street soccer in San Diego"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="brand">
     <img class="lg" src="img/logo.png" alt="The Street Collective">
     <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
@@ -368,6 +368,7 @@ html{scroll-padding-top:var(--nav)}
 .hero .brand{top:56%}
 .hero .brand .lg{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.28)) drop-shadow(0 2px 18px rgba(0,0,0,.22))!important}
 .hero .brand .est{margin:-4px 0 0;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.hero video::-webkit-media-controls,.hero video::-webkit-media-controls-start-playback-button,.hero video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">
@@ -519,7 +520,19 @@ const top=document.getElementById("top"),hero=document.getElementById("home");
 const io=new IntersectionObserver(([e])=>top.classList.toggle("past",!e.isIntersecting),{threshold:.15});io.observe(hero);
 }
 {const v=document.getElementById("hv");if(v&&innerWidth>=900){const f=document.createElement("video");f.className="fill";f.src="img/hero.mp4";f.muted=true;f.loop=true;f.playsInline=true;f.autoplay=true;f.setAttribute("aria-hidden","true");f.tabIndex=-1;v.parentNode.insertBefore(f,v);if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=f.play();if(p&&p.catch)p.catch(()=>{});}}}
-{const v=document.getElementById("hv");if(v){v.muted=true;if(matchMedia("(prefers-reduced-motion: reduce)").matches)v.pause();else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}}
+{const v=document.getElementById("hv");if(v){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+v.defaultMuted=true;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");
+const vids=()=>[v,...document.querySelectorAll("video.fill")];
+const go=()=>{if(rm)return;vids().forEach(x=>{x.muted=true;const p=x.play();if(p&&p.catch)p.catch(()=>{});});};
+if(rm){v.pause();}else{
+go();["loadedmetadata","loadeddata","canplay"].forEach(e=>v.addEventListener(e,go));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)go();});
+addEventListener("pageshow",go);
+let tries=0;const t=setInterval(()=>{if(!v.paused||++tries>12){clearInterval(t);return;}go();},500);
+const ev=["touchstart","touchend","pointerdown","click","keydown","scroll","wheel"];
+const kick=()=>{go();};const off=()=>ev.forEach(e=>removeEventListener(e,kick,true));
+v.addEventListener("playing",off);ev.forEach(e=>addEventListener(e,kick,{capture:true,passive:true}));}
+}}
 </script>
 </body>
 </html>

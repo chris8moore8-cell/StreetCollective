@@ -47,13 +47,14 @@ body.vgo main{animation:vin 1.1s cubic-bezier(.22,.61,.36,1) backwards}
 body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
 @media (prefers-reduced-motion:reduce){body.vgo main,body.vgo [data-home]{animation:none}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <script>document.body.classList.toggle('col',location.hash==='#collective');document.body.classList.toggle('pk',location.hash==='#pickup');document.body.classList.toggle('cp',location.hash==='#cup')</script>
 
 <style>
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);background:#000;border-bottom:1px solid rgba(255,255,255,.85)}
-.top .logo{display:block;height:30px;width:auto}
+.top .logo{display:block;height:30px;width:auto;color:#fff}
 .nav{display:flex;gap:12px}
 .nav a{text-decoration:none;padding:16px 0;font-size:10px;letter-spacing:.08em;white-space:nowrap;opacity:.8;border-bottom:1px solid transparent}
 .nav a:hover,.nav a.on{opacity:1;border-color:#fff}
@@ -81,7 +82,7 @@ body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
 @media(min-width:900px){.top{height:76px}.top .logo{height:40px}.nav{gap:40px}.nav a{font-size:12px;letter-spacing:.2em}}
 </style>
 <header class="top" id="top">
-  <a href="#home" aria-label="The Street Collective, home"><img class="logo" src="img/mono.png" alt="The Street Collective"></a>
+  <a href="#home" aria-label="The Street Collective, home"><svg class="logo" viewBox="0 0 120 60" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="24" y="46" font-size="52">S</text><rect x="59.5" y="2" width="1" height="56"/><text x="96" y="46" font-size="52">C</text></svg></a>
   <nav class="nav" aria-label="Main">
     <a class="cap on" href="#home">Home</a>
     <div class="ni"><a class="cap" href="#pickup">Pickup</a>
@@ -168,6 +169,22 @@ body:not(.col) #v-collective{display:none}
 .rosters ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px;color:var(--mute);font-size:15px}
 .rosters li{padding:3px 0;break-inside:avoid}
 .rosters .none,.rosters .stat{color:var(--mute);font-size:14px;margin:0}
+
+#v-pickup{position:relative;isolation:isolate}
+#v-pickup::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;margin-left:-50vw;height:min(78vh,720px);background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.12) 30%,rgba(0,0,0,.68) 70%,#000 100%),url(img/pickup.jpg) 50% 68%/cover no-repeat;pointer-events:none}
+#v-pickup h1{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.pkmap{margin:72px 0 0}
+.pkmap .rt{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.pkmap .rt span:last-child{opacity:.7}
+.pkmap .mp{position:relative;border:1px solid rgba(255,255,255,.35);aspect-ratio:4/3;overflow:hidden;background:#0a0a0a}
+.pkl{position:absolute;inset:0;z-index:2;background:transparent;opacity:0;transition:opacity .6s ease}.pkl.on{opacity:1}
+.pkl.leaflet-container{background:#0a0a0a;font:400 10px Jost,sans-serif}
+.pkl .leaflet-control-attribution{background:rgba(0,0,0,.6);color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.04em}.pkl .leaflet-control-attribution a{color:rgba(255,255,255,.75)}
+.pkl .leaflet-bar{border:1px solid rgba(255,255,255,.4);box-shadow:none;border-radius:0}.pkl .leaflet-bar a{background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;width:30px;height:30px;line-height:30px}.pkl .leaflet-bar a:hover{background:#fff;color:#000}
+.pkpin{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.5)}
+.pkmap .mp{display:block}.pkmap .mp svg{position:absolute;inset:0;width:100%;height:100%}.pkmap .rg{transform-origin:230px 120px;animation:pkp 3.2s ease-out infinite}.pkmap .rg.r2{animation-delay:1.6s}@keyframes pkp{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.pkmap .rg{animation:none}}
+.pkmap .go2{display:block;margin:14px 0 0;text-align:center;border:1px solid rgba(255,255,255,.4);padding:15px 6px;color:#fff;text-decoration:none;font:400 10px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pkmap .go2:hover{background:#fff;color:#000}
 </style>
 <main id="v-pickup">
   <h1>Pickup<br>Every Monday and Wednesday</h1>
@@ -178,6 +195,9 @@ body:not(.col) #v-collective{display:none}
   <section class="tp fmt" data-tp="pk:format">
     <div class="row"><span>When</span><span>Monday and Wednesday</span></div>
     <div class="row"><span>Cost</span><span>Free</span></div>
+    <div class="row"><span>Format</span><span>5v5 King of the Court</span></div>
+    <div class="row"><span>Games</span><span>4 minutes or first to 3</span></div>
+    <div class="row"><span>Ties</span><span>Newest team on</span></div>
   </section>
   <section class="tp" data-tp="pk:signup">
     <form class="pf" id="pf" novalidate>
@@ -190,6 +210,11 @@ body:not(.col) #v-collective{display:none}
     </form>
     <div class="pdone" id="pdone" role="status"></div>
     <div class="rosters" id="rosters" aria-live="polite"></div>
+  </section>
+  <section class="pkmap" aria-label="Pickup location">
+    <p class="rt"><span>Where</span><span id="pkn"></span></p>
+    <div class="mp" id="pkm"><svg id="pkfb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-linecap="round"><g stroke-opacity=".16" stroke-width="1"><path d="M0 60H400M0 120H400M0 180H400M0 240H400M70 0V300M150 0V300M230 0V300M310 0V300"/></g><g stroke-opacity=".34" stroke-width="1.2"><path d="M0 210C80 205 140 170 210 150S340 120 400 70"/><path d="M-10 270C90 262 170 236 250 214S360 190 410 160"/><path d="M190 0C196 70 206 110 210 150"/></g><g stroke-opacity=".55" stroke-width="1.6"><path d="M0 120H400M230 0V300"/></g><circle class="rg" cx="230" cy="120" r="22" stroke-opacity=".5"/><circle class="rg r2" cx="230" cy="120" r="22" stroke-opacity=".5"/><circle cx="230" cy="120" r="5" fill="#fff" stroke="none"/></svg><div id="pkl" class="pkl"></div></div>
+    <a class="go2" id="pkd" target="_blank" rel="noopener">Get directions</a>
   </section>
 </main>
 <style>
@@ -317,7 +342,7 @@ html{scroll-padding-top:var(--nav)}
 <style>
 .foot{border-top:1px solid rgba(255,255,255,.85);padding:56px max(5vw,16px) max(40px,env(safe-area-inset-bottom));background:#000}
 .foot{display:flex;align-items:flex-start;gap:clamp(28px,8vw,72px)}
-.foot img{flex:none;height:clamp(40px,11vw,64px);width:auto;margin:0}
+.foot .mk{flex:none;color:#fff;display:block;height:clamp(40px,11vw,64px);width:auto;margin:0}.foot img{flex:none;height:clamp(40px,11vw,64px);width:auto;margin:0}
 .cols{margin-left:auto;display:flex;flex-direction:column;gap:28px;text-align:right}
 @media(min-width:700px){.cols{flex-direction:row;gap:clamp(36px,6vw,80px)}}
 .cols p{margin:4px 0;color:var(--mute)}
@@ -383,7 +408,7 @@ body.col .dd,body.pk .dd,body.cp .dd{background:#000;-webkit-backdrop-filter:non
 body.col .dd::before,body.pk .dd::before,body.cp .dd::before{background:rgba(0,0,0,.6)}
 </style>
 <footer class="foot">
-  <img src="img/mono.png" alt="The Street Collective">
+  <svg class="mk" viewBox="0 0 120 60" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="24" y="46" font-size="52">S</text><rect x="59.5" y="2" width="1" height="56"/><text x="96" y="46" font-size="52">C</text></svg>
   <div class="cols">
     <div><p class="cap">Pickup</p><p>Monday and Wednesday</p></div>
     <div><p class="cap">Collective Cup I</p><p>Every three months</p><p>Next: Sat, Jan 23</p></div>
@@ -451,6 +476,16 @@ const sess=[];{const d=new Date();d.setHours(0,0,0,0);for(let n=0;sess.length<3&
 const fmt=x=>x.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
 const key=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const nx=document.getElementById("nxt");if(nx&&sess[0])nx.textContent=fmt(sess[0]);
+/* pickup spot: edit here */
+const PICKUP={name:"1008 Santa Clara Pl",addr:"1008 Santa Clara Pl, San Diego, CA",lat:32.7834,lng:-117.2494};
+{const u="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(PICKUP.addr);document.getElementById("pkd").href=u;document.getElementById("pkn").textContent=PICKUP.name;
+const fb=document.getElementById("pkfb");fb.style.cursor="pointer";fb.addEventListener("click",()=>window.open(u,"_blank","noopener"));
+const ls=document.createElement("script");ls.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+ls.onload=()=>{try{const el=document.getElementById("pkl"),m=L.map(el,{center:[PICKUP.lat,PICKUP.lng],zoom:16,scrollWheelZoom:false,dragging:!L.Browser.mobile,attributionControl:true});
+let ok=0,bad=0;const t=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(m);
+t.on("tileload",()=>{if(!ok++)el.classList.add("on");});t.on("tileerror",()=>{if(++bad>4&&!ok){m.remove();el.remove();}});
+L.marker([PICKUP.lat,PICKUP.lng],{icon:L.divIcon({className:"",html:'<div class="pkpin"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(m).on("click",()=>window.open(u,"_blank","noopener"));
+setTimeout(()=>m.invalidateSize(),400);}catch(e){}};document.head.appendChild(ls);}
 document.getElementById("pfopts").innerHTML=sess.map((x,i)=>`<label class="opt"><input type="radio" name="s" value="${key(x)}"${i?"":" checked"}><span>${fmt(x)}${i?"":"<i style='font-style:normal;opacity:.7'>Next</i>"}</span></label>`).join("");
 const okMail=v=>/^\S+@\S+\.\S+$/.test(v);
 const shortName=n=>{const p=n.trim().split(/\s+/);return p[0]+(p[1]?" "+p[1][0].toUpperCase()+".":"");};
@@ -467,13 +502,14 @@ let DB=null,UID=null,SIGN=[],live=false;
 function rosters(){const box=document.getElementById("rosters");box.replaceChildren();
   const h=document.createElement("p");h.className="rt";h.innerHTML="<span>Who's in</span>";box.appendChild(h);
   if(!live){const p=document.createElement("p");p.className="stat";p.textContent=DB===null&&loaded?"Live roster opens soon.":"Loading roster…";box.appendChild(p);return;}
-  sess.forEach(x=>{const k=key(x),names=SIGN.filter(p=>p.sessions&&p.sessions[k]).map(p=>String(p.name||"")).filter(Boolean).sort();
+  {const sel=document.querySelector("#pfopts input:checked"),x=sess.find(y=>key(y)===(sel&&sel.value))||sess[0];const k=key(x),names=SIGN.filter(p=>p.sessions&&p.sessions[k]).map(p=>String(p.name||"")).filter(Boolean).sort();
     const sec=document.createElement("div");sec.className="rs";
     const t=document.createElement("p");t.className="rt";const a1=document.createElement("span");a1.textContent=fmt(x);const a2=document.createElement("span");a2.textContent=names.length+(names.length===1?" signed up":" signed up");t.append(a1,a2);sec.appendChild(t);
     if(!names.length){const p=document.createElement("p");p.className="none";p.textContent="No one yet";sec.appendChild(p);}
     else{const ul=document.createElement("ul");names.forEach(n=>{const li=document.createElement("li");li.textContent=n;ul.appendChild(li);});sec.appendChild(ul);}
-    box.appendChild(sec);});}
+    box.appendChild(sec);}}
 let loaded=false;
+document.getElementById("pfopts").addEventListener("change",()=>rosters());
 rosters();
 (async()=>{try{
   if(typeof claude==="undefined"){loaded=true;rosters();return;}

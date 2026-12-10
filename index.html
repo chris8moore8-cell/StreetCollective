@@ -50,7 +50,7 @@ body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
-<script>document.body.classList.toggle('col',location.hash==='#collective');document.body.classList.toggle('pk',location.hash==='#pickup');document.body.classList.toggle('cp',location.hash==='#cup')</script>
+<script>document.body.classList.toggle('col',location.hash==='#collective');document.body.classList.toggle('pk',location.hash==='#pickup');document.body.classList.toggle('sh',location.hash==='#shop');document.body.classList.toggle('cp',location.hash==='#cup')</script>
 
 <style>
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,16px);background:#000;border-bottom:1px solid rgba(255,255,255,.85)}
@@ -89,15 +89,16 @@ body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
       <div class="dd"><div class="dg">
         <div class="dc"><p class="dl">Pickup</p><a href="#pickup" data-tab="pk:format">Format</a><a href="#pickup" data-tab="pk:signup">Sign up</a></div>
         <div class="dc"><p class="dl">Next session</p><a href="#pickup" data-tab="pk:signup" id="nxt">Sign up</a><p class="dn">Every Monday and Wednesday.</p></div>
-        <div class="dc df"><p class="dl">The Collective</p><a class="fi" href="#collective"><img src="img/t/bench.jpg" alt="The Collective" loading="lazy" style="object-position:50% 54%"></a><p class="dn">Shot in San Diego, CA.</p></div>
+        <div class="dc df"><p class="dl">Gallery</p><a class="fi" href="#collective"><img src="img/t/bench.jpg" alt="The Collective" loading="lazy" style="object-position:50% 54%"></a><p class="dn">Shot in San Diego, CA.</p></div>
       </div></div></div>
-    <a class="cap" href="#collective">Collective</a>
     <div class="ni"><a class="cap" href="#cup">Cups</a>
       <div class="dd"><div class="dg">
         <div class="dc"><p class="dl">Collective Cup I</p><a href="#cup" data-tab="cp:format">Format</a><a href="#cup" data-tab="cp:team">Register a team</a><a href="#cup" data-tab="cp:guest">RSVP as guest</a></div>
         <div class="dc"><p class="dl">Saturday, January 23rd</p><p class="dn">$20 a person.<br>$100 a team.</p></div>
         <div class="dc df"><p class="dl">Collective Cup I, Jan 23rd</p><a class="fi" href="#cup" data-tab="cp:team"><img src="img/t/cup.jpg" alt="Collective Cup I" loading="lazy" style="object-position:50% 83%"></a><p class="dn">Block party meets street tournament.</p></div>
       </div></div></div>
+    <a class="cap" href="#collective">Gallery</a>
+    <a class="cap" href="#shop">Shop</a>
   </nav>
 </header>
 
@@ -131,6 +132,11 @@ body:not(.col) #v-collective{display:none}
 <main id="v-collective">
   <h1><span class="big">The Collective</span><br>Shot on film<br>San Diego, Calif.</h1>
   <div class="album" id="album"></div>
+</main>
+<main id="v-shop">
+  <h1><span class="big">Shop</span><br>Streetwear from the collective</h1>
+  <div class="fits" id="fits"></div>
+  <div class="swe" id="swe"><p class="soon">First drop soon</p></div>
 </main>
 <style>
 #v-pickup{padding:calc(var(--nav) + 32px) clamp(16px,5vw,48px) 96px;max-width:560px;margin:0 auto}
@@ -182,7 +188,33 @@ body:not(.col) #v-collective{display:none}
 .pkl .leaflet-control-attribution{background:rgba(0,0,0,.6);color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.04em}.pkl .leaflet-control-attribution a{color:rgba(255,255,255,.75)}
 .pkl .leaflet-bar{border:1px solid rgba(255,255,255,.4);box-shadow:none;border-radius:0}.pkl .leaflet-bar a{background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;width:30px;height:30px;line-height:30px}.pkl .leaflet-bar a:hover{background:#fff;color:#000}
 .pkpin{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.5)}
+#v-collective .tabs{max-width:420px;margin:0 auto 44px}
+#v-shop .swe{max-width:420px;margin:56px auto 80px;text-align:center}
+#v-shop .cap{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
+#v-shop .lead2{font-size:16px;line-height:1.6;color:var(--mute);margin:0 0 28px}
+#v-shop .soon{display:inline-block;border:1px solid rgba(255,255,255,.4);padding:13px 22px;font:400 10px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.fits{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,3vw,32px);max-width:1200px;margin:0 auto}
+@media(min-width:900px){.fits{grid-template-columns:repeat(3,1fr)}}
+.fits:empty{display:none}
+.fit img{display:block;width:100%;height:auto}
+.fit .tg{list-style:none;margin:14px 0 0;padding:0;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.fit .tg li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid rgba(255,255,255,.22)}
+.fit .tg a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.fit .nm{margin:14px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+body:not(.sh) #v-shop{display:none}
+body.sh [data-home]{display:none}
+#v-shop{padding:calc(var(--nav) + 32px) clamp(10px,2.5vw,28px) 80px}
+#v-shop h1{margin:0 calc(-1*clamp(10px,2.5vw,28px)) 44px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.85);font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1.25;font-size:clamp(11px,2.9vw,15px);text-align:center}
+#v-shop h1 .big{font-size:clamp(17px,5vw,26px);letter-spacing:.06em}
+body.sh .top{background:#000;border-bottom-color:rgba(255,255,255,.85)}
+body.sh .dd{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(255,255,255,.85)}
+body.sh .dd::before{background:rgba(0,0,0,.6)}
+.fmt .strip{display:flex;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);padding:22px 0;margin:0 0 36px}
+.fmt .strip div{flex:1 1 0;text-align:center;border-left:1px solid rgba(255,255,255,.4)}.fmt .strip div:first-child{border-left:0}
+.fmt .strip b{display:block;font-weight:200;font-size:clamp(56px,17vw,96px);line-height:1}
+.fmt .strip i{display:block;margin-top:10px;font-style:normal;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
 .pkmap .mp{display:block}.pkmap .mp svg{position:absolute;inset:0;width:100%;height:100%}.pkmap .rg{transform-origin:230px 120px;animation:pkp 3.2s ease-out infinite}.pkmap .rg.r2{animation-delay:1.6s}@keyframes pkp{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.pkmap .rg{animation:none}}
+.gst{max-width:420px;margin:24px auto 0;text-align:center}.gst .lead{margin:0 0 28px;color:var(--mute);font-size:16px}.go2.gb{display:block;border:1px solid #fff;padding:18px 6px;color:#000;background:#fff;text-decoration:none;font:400 10px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}.go2.gb:hover{background:#000;color:#fff}
 .pkmap .go2{display:block;margin:14px 0 0;text-align:center;border:1px solid rgba(255,255,255,.4);padding:15px 6px;color:#fff;text-decoration:none;font:400 10px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .pkmap .go2:hover{background:#fff;color:#000}
 </style>
@@ -237,30 +269,23 @@ body:not(.col) #v-collective{display:none}
   </div>
   <section class="tp fmt" data-tp="cp:format">
     <p class="lead">A block party built around street soccer. DJ, coffee, drinks. Bring friends, players or not.</p>
+    <div class="strip" aria-label="9 teams, 3 groups, 6 advance, 1 champion"><div><b>9</b><i>Teams</i></div><div><b>3</b><i>Groups</i></div><div><b>6</b><i>Advance</i></div><div><b>1</b><i>Champion</i></div></div>
     <div class="row"><span>Date</span><span>Saturday, January 23rd</span></div>
     <div class="row"><span>Teams</span><span>Five a side</span></div>
+    <div class="row"><span>Groups</span><span>3 groups of 3, king of the court</span></div>
+    <div class="row"><span>Points</span><span>3 for a win, 1 for a tie, 0 for a loss</span></div>
+    <div class="row"><span>Advance</span><span>Top 2 from each group</span></div>
+    <div class="row"><span>Knockout</span><span>Six teams, head to head. Top two seeds skip the first round.</span></div>
+    <div class="row"><span>Tiebreak</span><span>Goal difference, then head to head</span></div>
     <div class="row"><span>Price</span><span>$20 a person, $100 a team</span></div>
     <div class="row"><span>Prize</span><span>Custom Nike Street Collective jersey, tagged Collective #1</span></div>
     <p class="lead small2">Not for profit. Every dollar goes to the kits and the day. A new kit every Cup, numbered by the tournament it was won.</p>
   </section>
   <section class="tp" data-tp="cp:team">
-    <form class="pf" id="cf-team" novalidate>
-      <div class="f"><label for="tn">Team name</label><input id="tn" type="text" required></div>
-      <div class="f"><label for="tc">Captain name</label><input id="tc" type="text" autocomplete="name" required></div>
-      <div class="f"><label for="te">Email</label><input id="te" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="tp">Phone</label><input id="tp" type="tel" autocomplete="tel"></div>
-      <button type="submit">Register team</button>
-      <p class="perr" id="terr" role="alert"></p>
-    </form>
+    <div class="gst"><p class="lead">Teams of five. $100 a team. Captains register the squad here.</p><a class="go2 gb" id="gtm" href="https://docs.google.com/forms/d/e/1FAIpQLScPuf_ZiHpfDLBCTBQMV2VdBGkB3d81vm-YNq6p_iNGaqyDYA/viewform" target="_blank" rel="noopener">Register a team</a></div>
   </section>
   <section class="tp" data-tp="cp:guest">
-    <form class="pf" id="cf-guest" novalidate>
-      <div class="f"><label for="gn">Name</label><input id="gn" type="text" autocomplete="name" required></div>
-      <div class="f"><label for="ge">Email</label><input id="ge" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="gp">Phone</label><input id="gp" type="tel" autocomplete="tel"></div>
-      <button type="submit">RSVP</button>
-      <p class="perr" id="gerr" role="alert"></p>
-    </form>
+    <div class="gst"><p class="lead">Coming to watch, eat and hang? RSVP on Partiful so we know you're coming.</p><a class="go2 gb" id="gpf" href="https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f" target="_blank" rel="noopener">RSVP on Partiful</a></div>
   </section>
   <div class="pdone" id="cdone" role="status"></div>
 </main>
@@ -327,7 +352,7 @@ html{scroll-padding-top:var(--nav)}
 <div class="tiles" data-home>
   <a class="tile" href="#collective">
     <img src="img/p4.jpg" alt="Friends in vintage US soccer kits at a bar" loading="lazy" style="object-position:72% 50%">
-    <div class="txt"><h2>Collective</h2><p>Shot in San Diego, CA.</p><span class="go cap">See the collective</span></div>
+    <div class="txt"><h2>Gallery</h2><p>Shot in San Diego, CA.</p><span class="go cap">See the gallery</span></div>
   </a>
   <div class="tile sm" id="pickup-s">
     <img src="img/p5.jpg" alt="Player pointing back on a lit court at night" loading="lazy" style="object-position:45% 50%">
@@ -412,7 +437,7 @@ body.col .dd::before,body.pk .dd::before,body.cp .dd::before{background:rgba(0,0
   <div class="cols">
     <div><p class="cap">Pickup</p><p>Monday and Wednesday</p></div>
     <div><p class="cap">Collective Cup I</p><p>Every three months</p><p>Next: Sat, Jan 23</p></div>
-    <div><p class="cap">Follow</p><p><a href="https://www.instagram.com/" rel="noopener">Instagram</a></p></div>
+    <div><p class="cap">Follow</p><p><a href="https://www.instagram.com/thestreetcollective_" rel="noopener" id="fig">Instagram</a></p><p><a href="https://chat.whatsapp.com/LVSFByOz0g89z1WuOPnOmS" rel="noopener" id="fwa">WhatsApp group</a></p></div>
   </div>
 </footer>
 
@@ -422,18 +447,25 @@ body.col .dd::before,body.pk .dd::before,body.cp .dd::before{background:rgba(0,0
 const photos=[
   {k:"p9",r:1.5,w:100,m:0,a:"start",alt:"Three friends sitting against a concrete wall courtside"},
   {k:"h1",r:1.473,w:100,m:0,a:"end",alt:"Player hugging herself against the cold on a night court"},
+  {k:"n1",r:1.250,w:100,m:0,a:"start",alt:"Players in teal bibs on a court at golden hour"},
   {k:"p7",r:.663,w:100,m:0,a:"start",alt:"Friends in Arsenal scarves and a Sega kit in a living room"},
   {k:"h3",r:1.509,w:100,m:0,a:"end",alt:"Player in an orange jersey sitting with a dog on the court"},
+  {k:"n2",r:0.716,w:100,m:0,a:"end",alt:"Players in light green bibs on a night court"},
   {k:"p10",r:1.5,w:100,m:0,a:"end",alt:"Two players in pink bibs giving thumbs up on a blue court"},
   {k:"p6",r:.663,w:100,m:0,a:"end",alt:"Friends kicking a ball on the beach at dusk"},
+  {k:"n3",r:1.756,w:100,m:0,a:"center",alt:"Two players in pink bibs arm in arm at dusk"},
   {k:"p8",r:.663,w:100,m:0,a:"center",alt:"Two friends in Arsenal and Spain kits in a kitchen"},
   {k:"h4",r:1.508,w:100,m:0,a:"start",alt:"Player in a blue vintage Japan jersey holding a ball"},
+  {k:"n4",r:1.509,w:100,m:0,a:"end",alt:"Player in an orange jacket laughing with a golden retriever"},
   {k:"p11",r:1.5,w:100,m:0,a:"center",alt:"Player in a green bib at sunset with palm trees"},
   {k:"p4",r:.662,w:100,m:0,a:"start",alt:"Friends in vintage US soccer kits at a bar"},
+  {k:"n5",r:1.444,w:100,m:0,a:"start",alt:"Player in a black hoodie with a yellow ball on a blue court"},
   {k:"p1",r:.662,w:100,m:0,a:"end",alt:"Friends in Arsenal scarves and kit on a couch"},
   {k:"h2",r:1.509,w:100,m:0,a:"center",alt:"Player in a vintage Kappa top holding a yellow ball"},
+  {k:"n6",r:1.509,w:100,m:0,a:"center",alt:"Player in a vintage Opel kit smiling on a night court"},
   {k:"p2",r:1.509,w:100,m:0,a:"start",alt:"Player juggling a yellow ball on a court"},
   {k:"h5",r:1.623,w:100,m:0,a:"center",alt:"Player in a white jacket against a chain-link fence at night"},
+  {k:"n7",r:1.509,w:100,m:0,a:"end",alt:"Player in a light jacket with a goldendoodle against a chain-link fence"},
   {k:"p5",r:1.464,w:100,m:0,a:"start",alt:"Player pointing back on a lit court at night"}
 ];
 const album=document.getElementById("album");
@@ -497,6 +529,11 @@ function setTab(g,n){tabState[g]=n;document.querySelectorAll('.tabs[data-g="'+g+
 setTab("pk","signup");setTab("cp","team");
 document.querySelectorAll("[data-tab]").forEach(el=>el.addEventListener("click",()=>{const[g,n]=el.dataset.tab.split(":");setTab(g,n);}));
 
+
+/* streetwear: add fits here. {img:"img/fits/f1.jpg",name:"Fit 01",items:[{brand:"Brand",item:"Piece",url:"https://"}]} */
+const fits=[];
+{const box=document.getElementById("fits"),e=document.getElementById("swe");if(box&&fits.length){e.style.display="none";fits.forEach(f=>{const d=document.createElement("article");d.className="fit";const im=document.createElement("img");im.src=f.img;im.alt=f.name||"Outfit";im.loading="lazy";d.appendChild(im);if(f.name){const p=document.createElement("p");p.className="nm";p.textContent=f.name;d.appendChild(p);}
+const ul=document.createElement("ul");ul.className="tg";(f.items||[]).forEach(t=>{const li=document.createElement("li"),a=document.createElement(t.url?"a":"span");a.textContent=t.item;if(t.url){a.href=t.url;a.target="_blank";a.rel="noopener";}const b=document.createElement("span");b.textContent=t.brand||"";li.append(b,a);ul.appendChild(li);});d.appendChild(ul);box.appendChild(d);});}}
 /* live data (shared database when the page can reach it) */
 let DB=null,UID=null,SIGN=[],live=false;
 function rosters(){const box=document.getElementById("rosters");box.replaceChildren();
@@ -534,15 +571,6 @@ document.getElementById("pf").addEventListener("submit",async e=>{e.preventDefau
     f.style.display="none";const o=document.getElementById("pdone");o.style.display="block";const sd=sess.find(x=>key(x)===k);o.textContent="You're in, "+n.split(" ")[0]+". "+fmt(sd)+".";
   }catch(err){fail("perr");}});
 
-document.getElementById("cf-team").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.tn.value.trim();fail("terr","");
-  if(!t){f.tn.focus();return;}if(!f.tc.value.trim()){f.tc.focus();return;}if(!okMail(f.te.value.trim())){f.te.focus();return;}
-  if(!DB){fail("terr","Registration isn't open yet.");return;}
-  try{await mergeDoc("cup/"+UID,{team:{name:t,captain:f.tc.value.trim(),email:f.te.value.trim(),phone:f.tp.value.trim(),at:Date.now()}});cdone(t+" is registered. Collective Cup I, Jan 23rd.");}catch(err){fail("terr");}});
-
-document.getElementById("cf-guest").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,n=f.gn.value.trim();fail("gerr","");
-  if(!n){f.gn.focus();return;}if(!okMail(f.ge.value.trim())){f.ge.focus();return;}
-  if(!DB){fail("gerr","RSVPs aren't open yet.");return;}
-  try{await mergeDoc("cup/"+UID,{guest:{name:n,email:f.ge.value.trim(),phone:f.gp.value.trim(),at:Date.now()}});cdone("You're on the list, "+n.split(" ")[0]+". Collective Cup I, Jan 23rd.");}catch(err){fail("gerr");}});
 const tl=[...document.querySelectorAll(".tiles .tile")];
 const cl=v=>Math.max(0,Math.min(1,v)),ez=v=>v*v*(3-2*v);
 let tk=0;
@@ -557,10 +585,10 @@ const tm=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(tm){addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(tiles);},{passive:true});addEventListener("resize",tiles);tiles();}
 const navLinks=[...document.querySelectorAll(".nav>a,.nav .ni>a:first-child")];
 document.querySelectorAll(".ni").forEach(n=>{n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.add("shut");if(document.activeElement)document.activeElement.blur();}});n.addEventListener("mouseleave",()=>n.classList.remove("shut"));});
-function route(){const c=location.hash==="#collective",p=location.hash==="#pickup",u=location.hash==="#cup";document.body.classList.toggle("col",c);document.body.classList.toggle("pk",p);document.body.classList.toggle("cp",u);if(tm&&!c&&!p&&!u)requestAnimationFrame(tiles);
-  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===(c?"#collective":p?"#pickup":u?"#cup":"#home")));
+function route(){const c=location.hash==="#collective",p=location.hash==="#pickup",u=location.hash==="#cup",h=location.hash==="#shop";document.body.classList.toggle("sh",h);document.body.classList.toggle("col",c);document.body.classList.toggle("pk",p);document.body.classList.toggle("cp",u);if(tm&&!c&&!p&&!u&&!h)requestAnimationFrame(tiles);
+  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===(c?"#collective":p?"#pickup":u?"#cup":h?"#shop":"#home")));
   if(c)layout();}
-addEventListener("hashchange",()=>{document.body.classList.remove("vgo");void document.body.offsetWidth;document.body.classList.add("vgo");route();if(!location.hash||location.hash==="#home"||location.hash==="#collective"||location.hash==="#pickup"||location.hash==="#cup")scrollTo(0,0);});
+addEventListener("hashchange",()=>{document.body.classList.remove("vgo");void document.body.offsetWidth;document.body.classList.add("vgo");route();if(!location.hash||location.hash==="#home"||location.hash==="#collective"||location.hash==="#pickup"||location.hash==="#cup"||location.hash==="#shop")scrollTo(0,0);});
 route();
 const fit=()=>document.documentElement.style.setProperty("--vh",innerHeight+"px");
 fit();addEventListener("resize",fit);

@@ -91,7 +91,7 @@ body.vgo [data-home]{animation:vfade 1.1s cubic-bezier(.22,.61,.36,1) backwards}
         <div class="dc df"><p class="dl">The Collective</p><a class="fi" href="#collective"><img src="img/t/bench.jpg" alt="The Collective" loading="lazy" style="object-position:50% 54%"></a><p class="dn">Shot in San Diego, CA.</p></div>
       </div></div></div>
     <a class="cap" href="#collective">Collective</a>
-    <div class="ni"><a class="cap" href="#cup">Cup</a>
+    <div class="ni"><a class="cap" href="#cup">Cups</a>
       <div class="dd"><div class="dg">
         <div class="dc"><p class="dl">Collective Cup I</p><a href="#cup" data-tab="cp:format">Format</a><a href="#cup" data-tab="cp:team">Register a team</a><a href="#cup" data-tab="cp:guest">RSVP as guest</a></div>
         <div class="dc"><p class="dl">Saturday, January 23rd</p><p class="dn">$20 a person.<br>$100 a team.</p></div>
@@ -275,7 +275,7 @@ body:not(.col) #v-collective{display:none}
 <section class="hero" data-home id="home" aria-label="The Street Collective">
   <video class="bg on" id="hv" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" aria-label="Street soccer in San Diego"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="brand">
-    <img class="lg" src="img/logo.png" alt="The Street Collective">
+    <svg class="lg" viewBox="0 0 1000 322" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="500" y="40" font-size="30" textLength="112" lengthAdjust="spacing">THE</text><text x="500" y="244" font-size="250" textLength="1000" lengthAdjust="spacing">STREET</text><text x="500" y="314" font-size="40" textLength="760" lengthAdjust="spacing">COLLECTIVE</text></svg>
     <div class="bts"><a class="btn" href="#cup">Collective Cup I</a><a class="btn" href="#pickup">Pickup</a></div>
     <p class="est">Est. 2026 San Diego CA</p>
   </div>
@@ -376,6 +376,11 @@ html{scroll-padding-top:var(--nav)}
 .top:not(.past){background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,0));border-bottom-color:transparent}
 body.col .top,body.pk .top,body.cp .top{background:#000;border-bottom-color:rgba(255,255,255,.85)}
 .hero::after{display:none!important}
+.hero .brand svg.lg{display:block;height:auto;color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.4)) drop-shadow(0 3px 20px rgba(0,0,0,.34)) drop-shadow(0 6px 40px rgba(0,0,0,.2))!important}
+.top:not(.past) .dd{background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-bottom-color:rgba(255,255,255,.45)}
+.top:not(.past) .dd::before{background:rgba(0,0,0,.16)}
+body.col .dd,body.pk .dd,body.cp .dd{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(255,255,255,.85)}
+body.col .dd::before,body.pk .dd::before,body.cp .dd::before{background:rgba(0,0,0,.6)}
 </style>
 <footer class="foot">
   <img src="img/mono.png" alt="The Street Collective">

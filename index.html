@@ -649,5 +649,58 @@ const kick=()=>{go();};const off=()=>ev.forEach(e=>removeEventListener(e,kick,tr
 v.addEventListener("playing",off);ev.forEach(e=>addEventListener(e,kick,{capture:true,passive:true}));}
 }}
 </script>
+<style id="desk">
+@media(min-width:900px){
+/* hero: three portrait columns, each cycling the same four clips, never showing the same clip twice at once */
+.hero #hv{display:none}
+.hero .tc{position:absolute;top:0;height:100%;width:33.3333%;z-index:2;overflow:hidden;background:#000}
+.hero .tc.c1{left:33.3333%}.hero .tc.c2{left:66.6666%}
+.hero .tc.c0,.hero .tc.c2{}
+.hero .tc+.tc{box-shadow:-1px 0 0 #000}
+.hero .tc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.2s ease-in-out}
+.hero .tc video.on{opacity:1}
+.hero::after{z-index:3;background:linear-gradient(rgba(0,0,0,.12) 0%,rgba(0,0,0,.35) 25%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.55) 100%)}
+.hero{border-bottom:1px solid rgba(255,255,255,.85)}
+/* pickup + cups: full width split, photo panel left, content right */
+#v-pickup,#v-cup{max-width:none;margin:0;padding:0 0 96px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:start;position:relative;isolation:isolate}
+#v-pickup>*,#v-cup>*{grid-column:2;width:min(100% - 2*clamp(32px,5vw,96px),580px);margin-left:auto;margin-right:auto}
+#v-pickup>h1,#v-cup>h1{margin-top:calc(var(--nav) + 56px);margin-bottom:40px;font-size:15px}
+#v-pickup::before,#v-cup::before{content:"";grid-column:1;grid-row:1/span 40;position:sticky;top:var(--nav);left:auto;width:auto;margin:0;height:calc(100vh - var(--nav));z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 70%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.35)),var(--pimg) center/cover no-repeat}
+#v-pickup{--pimg:url(img/pickup.jpg)}
+#v-cup{--pimg:url(img/p5.jpg)}
+#v-cup .tfig img{aspect-ratio:16/10}
+}
+</style>
+<script>
+{const h=document.getElementById("hv");if(h&&innerWidth>=900&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+const clips=["wall","dark","air","park"].map(n=>"img/hv-"+n+".mp4"),cur=[0,1,2],cols=[];
+const mk=()=>{const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("aria-hidden","true");v.tabIndex=-1;v.preload="auto";return v};
+const show=(c,idx)=>{const nv=c.v[c.i^1],ov=c.v[c.i];nv.src=clips[idx];nv.currentTime=0;const go=()=>{nv.removeEventListener("canplay",go);const p=nv.play();if(p&&p.catch)p.catch(()=>{});nv.classList.add("on");ov.classList.remove("on");setTimeout(()=>{if(!ov.classList.contains("on"))ov.pause()},1400);c.i^=1};nv.addEventListener("canplay",go)};
+for(let k=0;k<3;k++){const d=document.createElement("div");d.className="tc c"+k;const v=[mk(),mk()];v.forEach(x=>d.appendChild(x));h.parentNode.insertBefore(d,h);const c={v,i:1};cols.push(c);show(c,cur[k]);}
+let t=0,last=-1;setInterval(()=>{if(t++%2===0){const k=cur.findIndex(x=>x===0||x===3);cur[k]=cur[k]===0?3:0;show(cols[k],cur[k]);}else{let a,b;do{a=Math.floor(Math.random()*3);b=(a+1+Math.floor(Math.random()*2))%3}while(a+b===last);last=a+b;const x=cur[a];cur[a]=cur[b];cur[b]=x;show(cols[a],cur[a]);show(cols[b],cur[b]);}},2600);
+}}
+</script>
+<style>
+@media(min-width:900px){
+.tiles{grid-template-columns:1fr 1fr;padding:var(--g)}
+#pickup-s{order:1}.tiles .tile.sm:last-child{order:2}.tiles a.tile{order:3;grid-column:1/-1}
+.tiles a.tile img{aspect-ratio:21/8}
+.tile.sm img{aspect-ratio:4/3}
+.tile{cursor:pointer}
+.tile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .3s ease}
+.tile::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:box-shadow .3s ease}
+.tile:hover::before{box-shadow:inset 0 0 0 1px #fff}
+.tile::after{background:linear-gradient(transparent 30%,rgba(0,0,0,.72))}
+.tile .txt{left:clamp(28px,3.4vw,52px);right:clamp(28px,3.4vw,52px);bottom:clamp(28px,3.2vw,48px)}
+.tile h2{font-size:clamp(34px,3.6vw,52px)}
+.tile h2.one{font-size:clamp(30px,3.2vw,46px)}
+.tile .go{display:inline-block;border:1px solid #fff;padding:13px 24px;background:rgba(0,0,0,.35);transition:background .25s,color .25s}
+.tile .go:hover,.tile:hover .go:first-child,.tiles a.tile:hover .txt>.go{background:#fff;color:#000;border-color:#fff}
+}
+</style>
+<script>
+document.querySelectorAll(".tiles .tile").forEach(t=>t.addEventListener("click",e=>{if(innerWidth<900||e.target.closest("a"))return;const a=t.querySelector("a.go");if(a)a.click();}));
+</script>
+<style>@media(max-width:899px){.tile::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:box-shadow .3s ease}.tile:active::before{box-shadow:inset 0 0 0 1px #fff}}</style>
 </body>
 </html>

@@ -45,11 +45,13 @@
 <main data-is="home">
   <section class="hero" aria-label="The Street Collective">
     <script>
-    // The opening's little squares of video. Each: across and down in % on a wide screen, then on a phone, size, start and length in seconds.
-    if (document.documentElement.classList.contains('opening')) document.currentScript.insertAdjacentHTML('beforebegin', [
-      [12, 24, 23, 13, 23, .3, 1.85], [70, 70, 75, 72, 27, .75, 1.9], [39, 80, 24, 85, 17, 1.2, 1.8], [87, 27, 79, 30, 21, 1.65, 1.85], [27, 46, 25, 43, 25, 2.1, 1.9],
-      [60, 19, 70, 11, 19, 2.55, 1.8], [9, 77, 21, 66, 21, 3, 1.85], [79, 52, 71, 52, 29, 3.45, 1.9], [47, 42, 42, 27, 18, 3.85, 1.8],
-    ].map(([x, y, px, py, size, start, length], i) => `<div class="bit" style="--x:${x}%;--y:${y}%;--px:${px}%;--py:${py}%;--s:${size};--d:${start}s;--t:${length}s"><video src="img/bits/${i + 1}.mp4" poster="img/bits/${i + 1}.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>`).join(''));
+    // The opening's little squares of video. Each: clip, across and down in %, size, start and length in seconds. An upright phone gets fewer, smaller ones.
+    if (document.documentElement.classList.contains('opening')) document.currentScript.insertAdjacentHTML('beforebegin', (matchMedia('(min-aspect-ratio: 1/1)').matches ? [
+      [1, 12, 24, 23, .3, 1.85], [2, 70, 70, 27, .75, 1.9], [3, 39, 80, 17, 1.2, 1.8], [4, 87, 27, 21, 1.65, 1.85], [5, 27, 46, 25, 2.1, 1.9],
+      [6, 60, 19, 19, 2.55, 1.8], [7, 9, 77, 21, 3, 1.85], [8, 79, 52, 29, 3.45, 1.9], [9, 47, 42, 18, 3.85, 1.8],
+    ] : [
+      [1, 25, 16, 25, .3, 2], [2, 73, 74, 28, 1, 2], [5, 27, 43, 26, 1.7, 2], [6, 74, 20, 21, 2.4, 2], [7, 25, 77, 24, 3, 2], [8, 72, 51, 28, 3.6, 2],
+    ]).map(([clip, x, y, size, start, length]) => `<div class="bit" style="--x:${x}%;--y:${y}%;--s:${size};--d:${start}s;--t:${length}s"><video src="img/bits/${clip}.mp4" poster="img/bits/${clip}.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>`).join(''));
     </script>
     <svg class="pitch" viewBox="0 0 1000 620" aria-hidden="true"><path class="mid" pathLength="1" style="--d:.5s;--t:1s" d="M500 10V610"/><g class="half l"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H10V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 0 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M10 150H170V470H10"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M10 235H70V385H10"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M170 262A60 60 0 0 1 170 358"/><circle cx="128" cy="310" r="3.5"/></g><g class="half r"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H990V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 1 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M990 150H830V470H990"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M990 235H930V385H990"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M830 262A60 60 0 0 0 830 358"/><circle cx="872" cy="310" r="3.5"/></g></svg>
     <div class="haze"></div>

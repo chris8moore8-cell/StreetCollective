@@ -106,9 +106,8 @@ main:not(.cup) { padding-top: var(--top); }
 
 /* The opening (about 7 seconds): the app's pitch draws itself while little squares of video fade in, play and go under its lines.
    Then the lines dim and the name fades in. A tap or a scroll speeds it up (site.js). */
-.bit { --size: calc(var(--s) * 1.45cqmin); position: absolute; z-index: 1; left: var(--px); top: var(--py); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); overflow: hidden; opacity: 0; animation: bit var(--t) linear var(--d) both; }
+.bit { --size: calc(var(--s) * 1cqmin); position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); overflow: hidden; opacity: 0; animation: bit var(--t) linear var(--d) both; }
 .bit video { width: 100%; height: 100%; object-fit: cover; } .bit video::-webkit-media-controls { display: none !important; }
-@media (min-aspect-ratio: 1/1) { .bit { --size: calc(var(--s) * 1cqmin); left: var(--x); top: var(--y); } }
 .opening .pitch { animation: dim 1.6s ease 5.4s both; }
 .opening .pitch path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; animation: draw calc(var(--t) * 2.3) cubic-bezier(.6, 0, .2, 1) calc(var(--d) * 2.5) forwards; }
 .opening .pitch circle { animation: arrive .6s ease 4.1s both; }

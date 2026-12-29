@@ -23,6 +23,19 @@ const NAMES = { pickup: 'Pickup', cup: 'Collective Cup I', collective: 'Gallery'
 const wanted = () => { const page = location.hash.slice(1); return PAGES.includes(page) ? page : 'home'; };
 let page;
 const endOpening = () => { root.classList.remove('opening'); $$('.bit').forEach((b) => b.remove()); };
+// The phone menu: three lines in the top bar open it over the page.
+const burger = $('.burger');
+const setMenu = (open) => {
+  root.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  $$('main, .foot').forEach((el) => { el.inert = open; });
+};
+const menuOpen = () => root.classList.contains('menu-open');
+burger.addEventListener('click', () => setMenu(!menuOpen()));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen()) { setMenu(false); burger.focus(); } });
+matchMedia('(min-width: 900px)').addEventListener('change', () => setMenu(false));
+$$('.menu a, .mono').forEach((a) => a.addEventListener('click', () => { if (a.hash === `#${page}`) setMenu(false); }));
 const show = () => {
   page = wanted();
   root.dataset.page = page;
@@ -36,6 +49,8 @@ const show = () => {
   if (page === 'pickup') loadMap();
 };
 addEventListener('hashchange', () => {
+  // From the open menu, the new page is already there when the menu fades away.
+  if (menuOpen()) { if (wanted() !== page) show(); setMenu(false); return; }
   if (wanted() === page) { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); return; }
   $$('dialog[open]').forEach((d) => d.close());
   if (calm || !document.startViewTransition) { show(); return; }
@@ -94,11 +109,12 @@ const cup = $('#cup-pages');
 const days = Math.ceil((new Date(`${CUP}T00:00`) - now) / 864e5);
 $('#days').textContent = days > 1 ? ` · ${days} days to go` : days === 1 ? ' · tomorrow' : '';
 $('#run').innerHTML = ['Local DJs', 'Drinks', 'Coffee', 'Vendors', 'Street soccer'].map((w) => `${w} &nbsp;/&nbsp; `).join('').repeat(8);
-const follow = () => { const middle = cup.scrollTop + cup.clientHeight / 2; $$('.page', cup).forEach((p) => p.classList.toggle('here', p.offsetTop <= middle && p.offsetTop + p.offsetHeight > middle)); };
+const byScroll = matchMedia('(max-width: 899px) and (min-height: 521px)'); // on a phone, scrolling plays the format's steps
+const follow = () => { const middle = cup.scrollTop + cup.clientHeight / 2; $$('.page', cup).forEach((p) => p.classList.toggle('here', p.offsetTop <= middle && p.offsetTop + p.offsetHeight > middle)); if (byScroll.matches && page === 'cup') { const n = Math.max(0, Math.min(3, Math.round((cup.scrollTop - $('#format').offsetTop) / cup.clientHeight))); if (n !== Number(stage.dataset.step)) step(n); } };
 cup.addEventListener('scroll', follow, { passive: true });
 const go = (el) => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 
-// The format, one tap at a time: nine teams in three groups, then the six that go through in the knockout.
+// The format, one tap at a time (on a phone, one scroll at a time): nine teams in three groups, then the six that go through in the knockout.
 const GROUPS = [[62, 150], [180, 150], [298, 150]];
 const KNOCKOUT = [[[150, 170], [45, 262]], [[210, 170], [105, 262]], [[255, 262], [315, 262]]];
 const teams = GROUPS.flatMap(([x, y], g) => [[0, -26], [-24, 17], [24, 17]].map(([dx, dy], i) => ({ groups: [x + dx, y + dy], knockout: KNOCKOUT[g][i] || [x + dx, y + dy + 30], through: i < 2 })));
@@ -127,6 +143,7 @@ const step = (n) => {
 };
 step(0);
 stage.addEventListener('click', (e) => {
+  if (byScroll.matches) return;
   const next = Number(stage.dataset.step) + (!e.target.closest('.onward') && e.clientX < innerWidth / 3 ? -1 : 1);
   if (next >= STEPS.length) go(stage.parentElement.nextElementSibling); else if (next >= 0) step(next);
 });
@@ -206,6 +223,16 @@ if (FITS.length) {
   $('#fits').innerHTML = FITS.map((f) => `<article class="fit"><img src="${f.img}" alt="${f.name}" loading="lazy"><h2>${f.name}</h2><ul>${f.items.map((t) => `<li><span>${t.brand}</span>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.item}</a>` : t.item}</li>`).join('')}</ul></article>`).join('');
 }
 
+/* Scrolling down from the hero on a phone plays Home's tiles in, one after another (site.css), and again after going back up. */
+if (!calm) {
+  const tiles = $('.tiles');
+  tiles.classList.add('wait');
+  new IntersectionObserver(([{ intersectionRatio, isIntersecting, boundingClientRect }]) => {
+    if (intersectionRatio >= .3) tiles.classList.remove('wait');
+    else if (!isIntersecting && boundingClientRect.top > 0) tiles.classList.add('wait');
+  }, { threshold: [0, .3, .5] }).observe(tiles);
+}
+
 /* Home's opening (its timing is in site.css). A tap, a key or a scroll plays the rest fast. */
 if (root.classList.contains('opening')) {
   const hurry = () => document.getAnimations().forEach((a) => { if (a.effect.target.closest('.hero, .top, .menu')) a.updatePlaybackRate(6); });
@@ -218,7 +245,7 @@ if (root.classList.contains('opening')) {
   addEventListener('touchstart', start, { passive: true, once: true });
   // Each square's clip starts as it appears, so it never jumps back to its start halfway.
   bits.forEach((v) => v.parentNode.addEventListener('animationstart', () => { v.currentTime = 0; }));
-  $('.menu').addEventListener('animationend', endOpening, { once: true });
+  $('.top').addEventListener('animationend', endOpening, { once: true });
 }
 
 show();

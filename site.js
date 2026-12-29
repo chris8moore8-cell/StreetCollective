@@ -22,10 +22,11 @@ const PAGES = ['home', 'pickup', 'cup', 'collective', 'shop'];
 const NAMES = { pickup: 'Pickup', cup: 'Collective Cup I', collective: 'Gallery', shop: 'Shop' };
 const wanted = () => { const page = location.hash.slice(1); return PAGES.includes(page) ? page : 'home'; };
 let page;
+const endOpening = () => { root.classList.remove('opening'); $$('.bit').forEach((b) => b.remove()); };
 const show = () => {
   page = wanted();
   root.dataset.page = page;
-  if (page !== 'home') root.classList.remove('opening');
+  if (page !== 'home') endOpening();
   document.title = NAMES[page] ? `${NAMES[page]} | The Street Collective` : 'The Street Collective';
   $('.menu').style.setProperty('--at', PAGES.indexOf(page));
   $$('.menu a').forEach((a) => { const on = a.hash === `#${page}`; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -206,41 +207,18 @@ if (FITS.length) {
 }
 
 /* Home's opening (its timing is in site.css). A tap, a key or a scroll plays the rest fast. */
-const endOpening = () => root.classList.remove('opening');
 if (root.classList.contains('opening')) {
   const hurry = () => document.getAnimations().forEach((a) => { if (a.effect.target.closest('.hero, .top, .menu')) a.updatePlaybackRate(6); });
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, hurry, { passive: true, once: true }));
-  $('.menu').addEventListener('animationend', endOpening, { once: true });
-}
-
-/* Home's clips. On a computer they trade places, with a fourth clip taking turns. */
-const clips = $$('.tc video');
-const start = () => clips.forEach((v) => { v.muted = true; if (v.paused && !v.classList.contains('off')) v.play().catch(() => {}); });
-if (calm) clips.forEach((v) => { v.autoplay = false; v.pause(); });
-else {
-  // Phones sometimes refuse to start a video by themselves: try again when it loads, on coming back, and on the first touch.
+  // Phones sometimes refuse to start a video by themselves: try again when it loads and on the first touch. Until then its photo shows.
+  const bits = $$('.bit video');
+  const start = () => bits.forEach((v) => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
   start();
-  clips.forEach((v) => v.addEventListener('canplay', start, { once: true }));
-  addEventListener('pageshow', start);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
-  ['touchstart', 'pointerdown', 'scroll'].forEach((e) => addEventListener(e, start, { passive: true, capture: true }));
-}
-if (!calm && innerWidth >= 900) {
-  const names = ['wall', 'dark', 'air', 'park'];
-  const playing = [0, 1, 2];
-  const spots = clips.map((v) => { const other = v.cloneNode(); other.removeAttribute('src'); other.removeAttribute('poster'); other.classList.add('off'); v.after(other); return [v, other]; });
-  const play = (k) => {
-    const [old, next] = spots[k];
-    next.muted = true;
-    next.src = `img/hv-${names[playing[k]]}.mp4`;
-    next.addEventListener('canplay', () => { next.play().catch(() => {}); next.classList.remove('off'); old.classList.add('off'); spots[k] = [next, old]; setTimeout(() => { if (old.classList.contains('off')) old.pause(); }, 1400); }, { once: true });
-  };
-  let turn = 0;
-  setInterval(() => {
-    if (document.hidden || page !== 'home' || root.classList.contains('opening')) return;
-    if (turn++ % 2 === 0) { const k = playing.findIndex((c) => c === 0 || c === 3); playing[k] = playing[k] === 0 ? 3 : 0; play(k); }
-    else { const a = Math.floor(Math.random() * 3); const b = (a + 1 + Math.floor(Math.random() * 2)) % 3; [playing[a], playing[b]] = [playing[b], playing[a]]; play(a); play(b); }
-  }, 2600);
+  bits.forEach((v) => v.addEventListener('canplay', start, { once: true }));
+  addEventListener('touchstart', start, { passive: true, once: true });
+  // Each square's clip starts as it pops in, so it never jumps back to its start halfway.
+  bits.forEach((v) => v.parentNode.addEventListener('animationstart', () => { v.currentTime = 0; }));
+  $('.menu').addEventListener('animationend', endOpening, { once: true });
 }
 
 show();

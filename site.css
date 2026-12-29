@@ -71,22 +71,22 @@ main:not(.cup) { padding-top: var(--top); }
 .haze { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(150cqw, 900px); height: min(74cqh, 520px); transform: translate(-50%, -50%); background: radial-gradient(closest-side, #000 38%, rgba(0, 0, 0, .8) 60%, transparent); }
 @media (min-aspect-ratio: 1/1) { .pitch { --w: min(90cqw, 146cqh); transform: translate(-50%, -50%); stroke-width: 1.4; } }
 
-/* The opening (about 5 seconds): the app's pitch draws itself while little squares of video pop in, play and go under its lines.
+/* The opening (about 7 seconds): the app's pitch draws itself while little squares of video fade in, play and go under its lines.
    Then the lines dim and the name fades in. A tap or a scroll speeds it up (site.js). */
 .bit { --size: calc(var(--s) * 1.45cqmin); position: absolute; z-index: 1; left: var(--px); top: var(--py); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); overflow: hidden; opacity: 0; animation: bit var(--t) linear var(--d) both; }
 .bit video { width: 100%; height: 100%; object-fit: cover; } .bit video::-webkit-media-controls { display: none !important; }
 @media (min-aspect-ratio: 1/1) { .bit { --size: calc(var(--s) * 1cqmin); left: var(--x); top: var(--y); } }
-.opening .pitch { animation: dim 1.4s ease 3.5s both; }
-.opening .pitch path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; animation: draw calc(var(--t) * 1.5) cubic-bezier(.6, 0, .2, 1) calc(var(--d) * 1.6) forwards; }
-.opening .pitch circle { animation: arrive .4s ease 2.5s both; }
-.opening .haze { animation: arrive 1.2s ease 3.5s both; }
-.opening .brand h1 { animation: title 1.8s cubic-bezier(.2, .7, .2, 1) 3.7s both; }
-.opening .brand p { animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) 4.3s both; } .opening .brand .kinds { animation-delay: 4.45s; } .opening .brand .est { animation-delay: 4.6s; }
-.opening .top, .opening .menu { animation: arrive .9s ease 4.5s both; }
+.opening .pitch { animation: dim 1.6s ease 5.4s both; }
+.opening .pitch path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; animation: draw calc(var(--t) * 2.3) cubic-bezier(.6, 0, .2, 1) calc(var(--d) * 2.5) forwards; }
+.opening .pitch circle { animation: arrive .6s ease 4.1s both; }
+.opening .haze { animation: arrive 1.4s ease 5.4s both; }
+.opening .brand h1 { animation: title 1.8s cubic-bezier(.2, .7, .2, 1) 5.6s both; }
+.opening .brand p { animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) 6.2s both; } .opening .brand .kinds { animation-delay: 6.35s; } .opening .brand .est { animation-delay: 6.5s; }
+.opening .top, .opening .menu { animation: arrive .9s ease 6.4s both; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes dim { from { opacity: 1; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .4)); } to { opacity: .5; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0)); } }
 @keyframes arrive { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
-@keyframes bit { from { opacity: 0; transform: scale(.55); animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); } 20% { opacity: 1; transform: none; } 82% { opacity: 1; transform: none; animation-timing-function: ease-in; } to { opacity: 0; transform: scale(.7); } }
+@keyframes bit { from { opacity: 0; transform: scale(.88); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 28% { opacity: 1; transform: none; } 70% { opacity: 1; transform: none; animation-timing-function: ease-in-out; } to { opacity: 0; transform: scale(.95); } }
 @keyframes title { from { opacity: 0; transform: scale(1.07); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .tiles { display: grid; gap: 3px; margin-top: 3px; grid-template: "p p" minmax(180px, 27svh) "c s" minmax(230px, 34svh) "u u" minmax(300px, 46svh) / 1fr 1fr; }

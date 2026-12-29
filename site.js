@@ -216,7 +216,7 @@ if (root.classList.contains('opening')) {
   start();
   bits.forEach((v) => v.addEventListener('canplay', start, { once: true }));
   addEventListener('touchstart', start, { passive: true, once: true });
-  // Each square's clip starts as it pops in, so it never jumps back to its start halfway.
+  // Each square's clip starts as it appears, so it never jumps back to its start halfway.
   bits.forEach((v) => v.parentNode.addEventListener('animationstart', () => { v.currentTime = 0; }));
   $('.menu').addEventListener('animationend', endOpening, { once: true });
 }

@@ -1,6 +1,6 @@
 # StreetCollective iPhone app
 
-Shows https://www.streetcollective.co/ as an app. Links to Instagram, WhatsApp, Partiful, the team form and maps open outside it. Change the site and the app changes with it; no new build is needed.
+Shows https://streetcollective.co/ as an app. Links to Instagram, WhatsApp, Partiful, the team form and maps open outside it. Change the site and the app changes with it; no new build is needed.
 
 ## Put it on TestFlight
 

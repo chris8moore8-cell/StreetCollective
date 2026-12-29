@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
 
 // The app shows the live site, so a change to the site reaches phones without a new build.
-const SITE = 'https://www.streetcollective.co/';
+const SITE = 'https://streetcollective.co/';
 const OWN_HOSTS = ['streetcollective.co', 'www.streetcollective.co'];
 
 const hostOf = (url) => (url.match(/^https?:\/\/([^/:?#]+)/i)?.[1] ?? '').toLowerCase();

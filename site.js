@@ -25,6 +25,7 @@ let page;
 const show = () => {
   page = wanted();
   root.dataset.page = page;
+  if (page !== 'home') root.classList.remove('opening');
   document.title = NAMES[page] ? `${NAMES[page]} | The Street Collective` : 'The Street Collective';
   $('.menu').style.setProperty('--at', PAGES.indexOf(page));
   $$('.menu a').forEach((a) => { const on = a.hash === `#${page}`; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -204,42 +205,42 @@ if (FITS.length) {
   $('#fits').innerHTML = FITS.map((f) => `<article class="fit"><img src="${f.img}" alt="${f.name}" loading="lazy"><h2>${f.name}</h2><ul>${f.items.map((t) => `<li><span>${t.brand}</span>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.item}</a>` : t.item}</li>`).join('')}</ul></article>`).join('');
 }
 
-/* Home's video. On a computer it's three portrait clips side by side that trade places. */
-const video = $('#hv');
-video.muted = true;
-if (calm) video.pause();
-else if (innerWidth >= 900) {
-  video.pause(); video.style.display = 'none';
-  const clips = ['wall', 'dark', 'air', 'park'].map((n) => `img/hv-${n}.mp4`);
-  const playing = [0, 1, 2];
-  const spots = playing.map((clip, k) => {
-    const el = document.createElement('div');
-    el.className = 'tc';
-    el.style.left = `calc(${k} * (100% + 3px) / 3)`;
-    const pair = [0, 1].map(() => { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', tabIndex: -1 }); v.setAttribute('aria-hidden', 'true'); el.append(v); return v; });
-    video.before(el);
-    return { pair, on: 1 };
-  });
-  const play = (k) => {
-    const spot = spots[k]; const next = spot.pair[spot.on ^ 1]; const old = spot.pair[spot.on];
-    next.src = clips[playing[k]];
-    next.addEventListener('canplay', () => { next.play().catch(() => {}); next.classList.add('on'); old.classList.remove('on'); spot.on ^= 1; setTimeout(() => { if (!old.classList.contains('on')) old.pause(); }, 1400); }, { once: true });
-  };
-  playing.forEach((_, k) => play(k));
-  let turn = 0;
-  setInterval(() => {
-    if (document.hidden || page !== 'home') return;
-    if (turn++ % 2 === 0) { const k = playing.findIndex((c) => c === 0 || c === 3); playing[k] = playing[k] === 0 ? 3 : 0; play(k); }
-    else { const a = Math.floor(Math.random() * 3); const b = (a + 1 + Math.floor(Math.random() * 2)) % 3; [playing[a], playing[b]] = [playing[b], playing[a]]; play(a); play(b); }
-  }, 2600);
-} else {
+/* Home's opening (its timing is in site.css). A tap, a key or a scroll plays the rest fast. */
+const endOpening = () => root.classList.remove('opening');
+if (root.classList.contains('opening')) {
+  const hurry = () => document.getAnimations().forEach((a) => { if (a.effect.target.closest('.hero, .top, .menu')) a.updatePlaybackRate(6); });
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, hurry, { passive: true, once: true }));
+  $('.menu').addEventListener('animationend', endOpening, { once: true });
+}
+
+/* Home's clips. On a computer they trade places, with a fourth clip taking turns. */
+const clips = $$('.tc video');
+const start = () => clips.forEach((v) => { v.muted = true; if (v.paused && !v.classList.contains('off')) v.play().catch(() => {}); });
+if (calm) clips.forEach((v) => { v.autoplay = false; v.pause(); });
+else {
   // Phones sometimes refuse to start a video by themselves: try again when it loads, on coming back, and on the first touch.
-  const start = () => { if (video.paused) video.play().catch(() => {}); };
   start();
-  ['loadeddata', 'canplay'].forEach((e) => video.addEventListener(e, start));
+  clips.forEach((v) => v.addEventListener('canplay', start, { once: true }));
   addEventListener('pageshow', start);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
   ['touchstart', 'pointerdown', 'scroll'].forEach((e) => addEventListener(e, start, { passive: true, capture: true }));
+}
+if (!calm && innerWidth >= 900) {
+  const names = ['wall', 'dark', 'air', 'park'];
+  const playing = [0, 1, 2];
+  const spots = clips.map((v) => { const other = v.cloneNode(); other.removeAttribute('src'); other.removeAttribute('poster'); other.classList.add('off'); v.after(other); return [v, other]; });
+  const play = (k) => {
+    const [old, next] = spots[k];
+    next.muted = true;
+    next.src = `img/hv-${names[playing[k]]}.mp4`;
+    next.addEventListener('canplay', () => { next.play().catch(() => {}); next.classList.remove('off'); old.classList.add('off'); spots[k] = [next, old]; setTimeout(() => { if (old.classList.contains('off')) old.pause(); }, 1400); }, { once: true });
+  };
+  let turn = 0;
+  setInterval(() => {
+    if (document.hidden || page !== 'home' || root.classList.contains('opening')) return;
+    if (turn++ % 2 === 0) { const k = playing.findIndex((c) => c === 0 || c === 3); playing[k] = playing[k] === 0 ? 3 : 0; play(k); }
+    else { const a = Math.floor(Math.random() * 3); const b = (a + 1 + Math.floor(Math.random() * 2)) % 3; [playing[a], playing[b]] = [playing[b], playing[a]]; play(a); play(b); }
+  }, 2600);
 }
 
 show();

@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="site.css">
-<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#shop':'shop'}[location.hash];if(p)document.documentElement.dataset.page=p}</script>
+<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#shop':'shop'}[location.hash];if(p)document.documentElement.dataset.page=p;else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')}</script>
 </head>
 <body>
 
@@ -44,7 +44,11 @@
 
 <main data-is="home">
   <section class="hero" aria-label="The Street Collective">
-    <video id="hv" poster="img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Street soccer in San Diego"><source src="img/hero.mp4" type="video/mp4"></video>
+    <div class="tc" style="--k:0"><video src="img/hv-wall.mp4" poster="img/hv-wall.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+    <div class="tc" style="--k:1"><video src="img/hv-dark.mp4" poster="img/hv-dark.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+    <div class="tc" style="--k:2"><video src="img/hv-air.mp4" poster="img/hv-air.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+    <svg class="pitch" viewBox="0 0 1000 620" aria-hidden="true"><g class="half l"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H10V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 0 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M10 150H170V470H10"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M10 235H70V385H10"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M170 262A60 60 0 0 1 170 358"/><circle cx="128" cy="310" r="3.5"/></g><g class="half r"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H990V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 1 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M990 150H830V470H990"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M990 235H930V385H990"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M830 262A60 60 0 0 0 830 358"/><circle cx="872" cy="310" r="3.5"/></g></svg>
+    <i class="line" style="--to:33.333%"></i><i class="line" style="--to:66.667%"></i>
     <div class="brand">
       <h1><svg viewBox="0 0 1000 322" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="500" y="40" font-size="30" textLength="112" lengthAdjust="spacing">THE</text><text x="500" y="244" font-size="250" textLength="1000" lengthAdjust="spacing">STREET</text><text x="500" y="314" font-size="40" textLength="760" lengthAdjust="spacing">COLLECTIVE</text></svg></h1>
       <p class="stmt">built around the culture of street futbol.</p>

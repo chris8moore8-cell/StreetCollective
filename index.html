@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="site.css">
-<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#shop':'shop'}[location.hash];if(p)document.documentElement.dataset.page=p;else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')}</script>
+<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#streetwear':'streetwear','#shop':'streetwear'}[location.hash];if(p)document.documentElement.dataset.page=p;else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')}</script>
 </head>
 <body>
 
@@ -39,7 +39,7 @@
 </header>
 
 <nav class="menu" id="menu" aria-label="Main">
-  <a href="#home">Home</a><a href="#pickup">Pickup</a><a href="#cup">Cup</a><a href="#collective">Gallery</a><a href="#shop">Shop</a>
+  <a href="#home">Home</a><a href="#pickup">Pickup</a><a href="#cup">Cup</a><a href="#collective">Gallery</a><a href="#streetwear">Streetwear</a>
 </nav>
 
 <main data-is="home">
@@ -62,16 +62,16 @@
     <button class="down" data-to="tiles" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9.5 8 8 8-8"/></svg></button>
   </section>
   <div class="tiles" id="tiles">
-    <a class="tile t-pickup" href="#pickup"><img src="img/pickup.jpg" alt=""><span><b>Pickup</b><em id="next">Mondays and Wednesdays, 6&ndash;8 PM</em></span></a>
+    <a class="tile t-pickup" href="#pickup"><img src="img/pickup-night.jpg" alt=""><span><b>Pickup</b><em id="next">Mondays and Wednesdays, 6&ndash;8 PM</em></span></a>
     <a class="tile t-collective" href="#collective"><img src="img/h3.jpg" alt="" loading="lazy"><span><b>Collective</b><em>Meet the crue</em></span></a>
-    <a class="tile t-shop" href="#shop"><img src="img/p2.jpg" alt="" loading="lazy"><span><b>Shop</b><em>Coming soon</em></span></a>
+    <a class="tile t-shop" href="#streetwear"><img src="img/a5.jpg" alt="" loading="lazy"><span><b>Streetwear</b><em>Coming soon</em></span></a>
     <a class="tile t-cup" href="#cup"><img src="img/team.jpg" alt="" loading="lazy"><span><b>Collective Cup I</b><em>Block party meets street tournament</em></span></a>
   </div>
 </main>
 
 <main data-is="pickup" class="split">
   <figure class="cover-photo">
-    <img src="img/pickup.jpg" alt="The court at sunset, with palm trees behind it">
+    <img src="img/pickup-night.jpg" alt="Players in motion on a night court, one in a red and black shirt">
     <figcaption><h1>Weekly pickup</h1><p>Mondays and Wednesdays, 6&ndash;8 PM</p><a class="addr" data-directions target="_blank" rel="noopener">1008 Santa Clara Pl, San Diego</a>
       <button class="info" data-window="rules" aria-label="Rules"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></figcaption>
   </figure>
@@ -117,8 +117,8 @@
   <div class="album" id="album"></div>
 </main>
 
-<main data-is="shop">
-  <section class="soon" id="soon"><img class="shade" src="img/p2.jpg" alt="Player in a blue Kappa kit juggling a yellow ball at night"><div class="words"><h1>Shop</h1><p>Streetwear from the collective. First drop soon.</p><a class="btn" href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Follow for the drop</a></div></section>
+<main data-is="streetwear">
+  <section class="soon" id="soon"><img class="shade" src="img/a5.jpg" alt="Player in a red England shirt with a pool cue at a bar"><div class="words"><h1>Streetwear</h1><p>Pieces from the collective. First drop soon.</p><a class="btn" href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Follow for the drop</a></div></section>
   <div class="fits" id="fits"></div>
 </main>
 

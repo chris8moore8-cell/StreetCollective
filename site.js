@@ -9,7 +9,7 @@ const LINKS = {
   team: { url: 'https://docs.google.com/forms/d/e/1FAIpQLScPuf_ZiHpfDLBCTBQMV2VdBGkB3d81vm-YNq6p_iNGaqyDYA/viewform', words: 'Get a team together for Collective Cup I, Saturday, January 23. Register here:' },
   guest: { url: 'https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f', words: 'Come hang at Collective Cup I, Saturday, January 23. It’s free. RSVP here:' },
 };
-/* Shop: add fits here. { img: 'img/fits/f1.jpg', name: 'Fit 01', items: [{ brand: 'Brand', item: 'Piece', url: 'https://' }] } */
+/* Streetwear: add fits here. { img: 'img/fits/f1.jpg', name: 'Fit 01', items: [{ brand: 'Brand', item: 'Piece', url: 'https://' }] } */
 const FITS = [];
 
 const $ = (s, from = document) => from.querySelector(s);
@@ -18,9 +18,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
 /* Pages */
-const PAGES = ['home', 'pickup', 'cup', 'collective', 'shop'];
-const NAMES = { pickup: 'Pickup', cup: 'Collective Cup I', collective: 'Gallery', shop: 'Shop' };
-const wanted = () => { const page = location.hash.slice(1); return PAGES.includes(page) ? page : 'home'; };
+const PAGES = ['home', 'pickup', 'cup', 'collective', 'streetwear'];
+const NAMES = { pickup: 'Pickup', cup: 'Collective Cup I', collective: 'Gallery', streetwear: 'Streetwear' };
+const wanted = () => { const page = location.hash.slice(1).replace(/^shop$/, 'streetwear'); return PAGES.includes(page) ? page : 'home'; };
 let page;
 const endOpening = () => { root.classList.remove('opening'); $$('.bit').forEach((b) => b.remove()); };
 // The phone menu: three lines in the top bar open it over the page.
@@ -82,7 +82,7 @@ for (let n = 0; n < 21 && sessions.length < 3; n += 1) {
   if ([1, 3].includes(day.getDay()) && !over && !CANCELLED.includes(key(day))) sessions.push(day);
 }
 $('#next').textContent = `Next session: ${say(sessions[0], { weekday: 'short', month: 'short', day: 'numeric' })}, ${HOURS}`;
-$('#dates').innerHTML = sessions.map((d, i) => `<li><button class="date" data-date="${i}"><img src="img/t/${['n1', 'p2', 'p10'][i]}.jpg" alt=""><span><small>${say(d, { weekday: 'long' })} &middot; ${HOURS}</small><b>${say(d, { month: 'short', day: 'numeric' })}</b></span><span class="go">Join</span></button></li>`).join('');
+$('#dates').innerHTML = sessions.map((d, i) => `<li><button class="date" data-date="${i}"><img src="img/t/${['n1', 'a3', 'p10'][i]}.jpg" alt=""><span><small>${say(d, { weekday: 'long' })} &middot; ${HOURS}</small><b>${say(d, { month: 'short', day: 'numeric' })}</b></span><span class="go">Join</span></button></li>`).join('');
 const openDate = (d) => openWindow(`<h3>${say(d, { weekday: 'long', month: 'short', day: 'numeric' })}</h3>${APP_LINK
   ? `<p>${HOURS}, free. Get a spot on the roster in the app.</p><a class="btn" href="${APP_LINK}" target="_blank" rel="noopener">Get the app</a><a class="btn ghost" href="${CHAT}" target="_blank" rel="noopener">Join the group chat</a>`
   : `<p>${HOURS}, free. Rosters are in our iPhone app, out soon. Until then, join the group chat to play.</p><a class="btn" href="${CHAT}" target="_blank" rel="noopener">Join the group chat</a>${done}`}`);
@@ -162,14 +162,19 @@ document.addEventListener('click', (e) => {
 
 /* Gallery: [photo, height for a width of 1, what it shows] */
 const PHOTOS = [
+  ['a5', 1.637, 'Player in a red England shirt with a pool cue at a bar'],
   ['p9', 1.5, 'Three friends sitting against a concrete wall courtside'],
   ['h5', 1.623, 'Player in a white jacket against a chain-link fence at night'],
+  ['a3', 1.508, 'Player in a red and black striped shirt in front of the net at night'],
   ['h1', 1.473, 'Player hugging herself against the cold on a night court'],
   ['n1', 1.25, 'Players in teal bibs on a court at golden hour'],
+  ['a4', 1.508, 'Player in a white Brew Club shirt under a canopy by the pitch'],
   ['p7', 0.663, 'Friends in Arsenal scarves and a Sega kit in a living room'],
   ['h3', 1.509, 'Player in an orange jersey sitting with a dog on the court'],
+  ['a2', 1.508, 'Player in a black training top on a court at night'],
   ['n2', 0.716, 'Players in light green bibs on a night court'],
   ['p10', 1.5, 'Two players in pink bibs giving thumbs up on a blue court'],
+  ['a1', 0.663, 'Players in a red and black shirt and blue bibs on a night court'],
   ['p6', 0.663, 'Friends kicking a ball on the beach at dusk'],
   ['n3', 1.756, 'Two players in pink bibs arm in arm at dusk'],
   ['p8', 0.663, 'Two friends in Arsenal and Spain kits in a kitchen'],
@@ -217,7 +222,7 @@ let from = null;
 viewer.addEventListener('touchstart', (e) => { from = e.touches[0].clientX; }, { passive: true });
 viewer.addEventListener('touchend', (e) => { const by = e.changedTouches[0].clientX - from; if (Math.abs(by) > 50) view(current + (by < 0 ? 1 : -1)); }, { passive: true });
 
-/* Shop */
+/* Streetwear */
 if (FITS.length) {
   $('#soon').remove();
   $('#fits').innerHTML = FITS.map((f) => `<article class="fit"><img src="${f.img}" alt="${f.name}" loading="lazy"><h2>${f.name}</h2><ul>${f.items.map((t) => `<li><span>${t.brand}</span>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.item}</a>` : t.item}</li>`).join('')}</ul></article>`).join('');

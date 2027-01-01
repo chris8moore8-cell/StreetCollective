@@ -28,28 +28,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="site.css">
-<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#shop':'shop'}[location.hash];if(p)document.documentElement.dataset.page=p;else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')}</script>
+<script>{const p={'#pickup':'pickup','#cup':'cup','#collective':'collective','#streetwear':'streetwear','#shop':'streetwear'}[location.hash];if(p)document.documentElement.dataset.page=p;else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening')}</script>
 </head>
 <body>
 
 <header class="top">
   <a class="mono" href="#home" aria-label="The Street Collective, home"><svg viewBox="0 0 120 60" aria-hidden="true" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="24" y="46" font-size="52">S</text><rect x="59.5" y="2" width="1" height="56"/><text x="96" y="46" font-size="52">C</text></svg></a>
   <a class="icon" href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".7" fill="currentColor"/></svg></a>
-  <a class="icon" href="https://chat.whatsapp.com/LVSFByOz0g89z1WuOPnOmS" target="_blank" rel="noopener" aria-label="Group chat on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.5-9 7.9 0 2.5 1.3 4.7 3.3 6.1-.1 1.2-.6 2.2-1.4 3 1.7 0 3.2-.6 4.3-1.6.9.2 1.8.3 2.8.3 5 0 9-3.5 9-7.8s-4-7.9-9-7.9Z"/></svg></a>
+  <button class="icon burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </header>
 
-<nav class="menu" aria-label="Main">
-  <a href="#home">Home</a><a href="#pickup">Pickup</a><a href="#cup">Cup</a><a href="#collective">Gallery</a><a href="#shop">Shop</a>
+<nav class="menu" id="menu" aria-label="Main">
+  <a href="#home">Home</a><a href="#pickup">Pickup</a><a href="#cup">Cup</a><a href="#collective">Gallery</a><a href="#streetwear">Streetwear</a>
 </nav>
 
 <main data-is="home">
   <section class="hero" aria-label="The Street Collective">
     <script>
-    // The opening's little squares of video. Each: across and down in % on a wide screen, then on a phone, size, start and length in seconds.
-    if (document.documentElement.classList.contains('opening')) document.currentScript.insertAdjacentHTML('beforebegin', [
-      [12, 24, 23, 13, 23, .3, 1.85], [70, 70, 75, 72, 27, .75, 1.9], [39, 80, 24, 85, 17, 1.2, 1.8], [87, 27, 79, 30, 21, 1.65, 1.85], [27, 46, 25, 43, 25, 2.1, 1.9],
-      [60, 19, 70, 11, 19, 2.55, 1.8], [9, 77, 21, 66, 21, 3, 1.85], [79, 52, 71, 52, 29, 3.45, 1.9], [47, 42, 42, 27, 18, 3.85, 1.8],
-    ].map(([x, y, px, py, size, start, length], i) => `<div class="bit" style="--x:${x}%;--y:${y}%;--px:${px}%;--py:${py}%;--s:${size};--d:${start}s;--t:${length}s"><video src="img/bits/${i + 1}.mp4" poster="img/bits/${i + 1}.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>`).join(''));
+    // The opening's little squares of video. Each: clip, across and down in %, size, start and length in seconds. An upright phone gets fewer, smaller ones.
+    if (document.documentElement.classList.contains('opening')) document.currentScript.insertAdjacentHTML('beforebegin', (matchMedia('(min-aspect-ratio: 1/1)').matches ? [
+      [1, 12, 24, 23, .15, 1.85], [2, 70, 70, 27, .63, 1.9], [4, 87, 26, 21, 1.12, 1.85], [5, 27, 46, 25, 1.65, 1.9], [6, 60, 19, 19, 2.1, 1.8], [8, 79, 55, 29, 2.6, 1.9], [7, 9, 77, 21, 3.05, 1.85],
+    ] : [
+      [1, 25, 16, 25, .15, 2], [2, 73, 74, 28, .87, 2], [5, 27, 43, 26, 1.6, 2], [6, 74, 20, 21, 2.3, 2], [7, 25, 77, 24, 3, 1.95],
+    ]).map(([clip, x, y, size, start, length]) => `<div class="bit" style="--x:${x}%;--y:${y}%;--s:${size};--d:${start}s;--t:${length}s"><video src="img/bits/${clip}.mp4" poster="img/bits/${clip}.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>`).join(''));
     </script>
     <svg class="pitch" viewBox="0 0 1000 620" aria-hidden="true"><path class="mid" pathLength="1" style="--d:.5s;--t:1s" d="M500 10V610"/><g class="half l"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H10V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 0 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M10 150H170V470H10"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M10 235H70V385H10"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M170 262A60 60 0 0 1 170 358"/><circle cx="128" cy="310" r="3.5"/></g><g class="half r"><path pathLength="1" style="--d:.15s;--t:1.3s" d="M500 10H990V610H500"/><path pathLength="1" style="--d:.75s;--t:.7s" d="M500 218A92 92 0 0 1 500 402"/><path pathLength="1" style="--d:.95s;--t:.7s" d="M990 150H830V470H990"/><path pathLength="1" style="--d:1.2s;--t:.5s" d="M990 235H930V385H990"/><path pathLength="1" style="--d:1.3s;--t:.45s" d="M830 262A60 60 0 0 0 830 358"/><circle cx="872" cy="310" r="3.5"/></g></svg>
     <div class="haze"></div>
@@ -57,21 +58,20 @@
       <h1><svg viewBox="0 0 1000 322" role="img" aria-label="The Street Collective" fill="currentColor" font-family="Jost,'Helvetica Neue',Arial,sans-serif" font-weight="300" text-anchor="middle"><text x="500" y="40" font-size="30" textLength="112" lengthAdjust="spacing">THE</text><text x="500" y="244" font-size="250" textLength="1000" lengthAdjust="spacing">STREET</text><text x="500" y="314" font-size="40" textLength="760" lengthAdjust="spacing">COLLECTIVE</text></svg></h1>
       <p class="stmt">built around the culture of street futbol.</p>
       <p class="kinds">pickup &middot; tournaments &middot; culture</p>
-      <p class="est">Est. 2026 San Diego CA</p>
     </div>
+    <button class="down" data-to="tiles" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9.5 8 8 8-8"/></svg></button>
   </section>
-  <div class="tiles">
-    <a class="tile t-pickup" href="#pickup"><img src="img/pickup.jpg" alt=""><span><b>Pickup</b><em id="next">Mondays and Wednesdays, 6&ndash;8 PM</em></span></a>
+  <div class="tiles" id="tiles">
+    <a class="tile t-pickup" href="#pickup"><img src="img/pickup-night.jpg" alt=""><span><b>Pickup</b><em id="next">Mondays and Wednesdays, 6&ndash;8 PM</em></span></a>
     <a class="tile t-collective" href="#collective"><img src="img/h3.jpg" alt="" loading="lazy"><span><b>Collective</b><em>Meet the crue</em></span></a>
-    <a class="tile t-shop" href="#shop"><img src="img/h5.jpg" alt="" loading="lazy"><span><b>Shop</b><em>Coming soon</em></span></a>
+    <a class="tile t-shop" href="#streetwear"><img src="img/a5.jpg" alt="" loading="lazy"><span><b>Streetwear</b><em>Coming soon</em></span></a>
     <a class="tile t-cup" href="#cup"><img src="img/team.jpg" alt="" loading="lazy"><span><b>Collective Cup I</b><em>Block party meets street tournament</em></span></a>
   </div>
 </main>
 
 <main data-is="pickup" class="split">
   <figure class="cover-photo">
-    <a class="float back" href="#home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></a>
-    <img src="img/pickup.jpg" alt="The court at sunset, with palm trees behind it">
+    <img src="img/pickup-night.jpg" alt="Players in motion on a night court, one in a red and black shirt">
     <figcaption><h1>Weekly pickup</h1><p>Mondays and Wednesdays, 6&ndash;8 PM</p><a class="addr" data-directions target="_blank" rel="noopener">1008 Santa Clara Pl, San Diego</a>
       <button class="info" data-window="rules" aria-label="Rules"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></figcaption>
   </figure>
@@ -85,19 +85,20 @@
 </main>
 
 <main data-is="cup" class="cup" id="cup-pages" tabindex="-1">
-  <a class="float back" href="#home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></a>
   <section class="page cover">
     <img class="shade" src="img/team.jpg" alt="Three players in grey jerseys, hands together at the court">
     <div class="words"><h1>Collective Cup I</h1><p>Saturday, January 23<span id="days"></span></p>
       <div class="pair"><button class="btn" data-to="join">Sign up</button><button class="btn ghost" data-to="party">See what it is</button></div></div>
+    <button class="down" data-to="party" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9.5 8 8 8-8"/></svg></button>
   </section>
   <section class="page party" id="party">
     <div class="wall"><span><img src="img/p4.jpg" alt="Friends in vintage US soccer kits at a bar" loading="lazy"></span><span><img src="img/p9.jpg" alt="Three friends sitting against a concrete wall courtside" loading="lazy"></span><span><img src="img/p10.jpg" alt="Two players in pink bibs giving thumbs up on a blue court" loading="lazy"></span></div>
     <div class="run" aria-hidden="true"><div id="run"></div></div>
     <div class="words"><h2>Block party meets street tournament</h2><p>Local DJs, drinks and vendors, centered around a 5v5 street tournament.</p></div>
   </section>
-  <section class="page format">
+  <section class="page format" id="format">
     <div class="stage" id="stage" data-step="0"></div>
+    <i class="stop"></i><i class="stop"></i><i class="stop"></i><i class="stop"></i>
   </section>
   <section class="page prize">
     <div class="one" aria-hidden="true"><span>#1</span></div>
@@ -107,24 +108,23 @@
     <img class="shade" src="img/p5.jpg" alt="Player pointing back on a lit court at night" loading="lazy">
     <div class="words"><h2>Bring your five</h2><p>$20 a person, $100 a team. Free to come and watch. <button class="link" data-window="cup">The details</button></p>
       <div class="sign"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPuf_ZiHpfDLBCTBQMV2VdBGkB3d81vm-YNq6p_iNGaqyDYA/viewform" target="_blank" rel="noopener">Register a team</a><button class="btn invite" data-invite="team" aria-label="Invite a team"></button></div>
-      <div class="sign"><a class="btn ghost" href="https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f" target="_blank" rel="noopener">RSVP as guest</a><button class="btn ghost invite" data-invite="guest" aria-label="Invite a guest"></button></div></div>
+      <div class="sign"><a class="btn ghost" href="https://partiful.com/e/daOxRw2JhMr1AyuoXMEb?c=-U3O7a3f" target="_blank" rel="noopener">Guest RSVP / Invite friends (free)</a><button class="btn ghost invite" data-invite="guest" aria-label="Invite a guest"></button></div></div>
   </section>
 </main>
 
 <main data-is="collective" class="gallery">
   <h1 class="sr">Gallery</h1>
-  <a class="float back" href="#home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></a>
   <div class="album" id="album"></div>
 </main>
 
-<main data-is="shop">
-  <section class="soon" id="soon"><img class="shade" src="img/h5.jpg" alt="Player in a white jacket against a chain-link fence at night"><div class="words"><h1>Shop</h1><p>Streetwear from the collective. First drop soon.</p><a class="btn" href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Follow for the drop</a></div></section>
+<main data-is="streetwear">
+  <section class="soon" id="soon"><img class="shade" src="img/a5.jpg" alt="Player in a red England shirt with a pool cue at a bar"><div class="words"><h1>Streetwear</h1><p>Pieces from the collective. First drop soon.</p><a class="btn" href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Follow for the drop</a></div></section>
   <div class="fits" id="fits"></div>
 </main>
 
 <footer class="foot">
   <p>The Street Collective, San Diego CA</p>
-  <p><a href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/LVSFByOz0g89z1WuOPnOmS" target="_blank" rel="noopener">Group chat</a><a href="/privacy">Privacy</a></p>
+  <p><a href="https://www.instagram.com/thestreetcollective_" target="_blank" rel="noopener">Instagram</a><a href="/privacy">Privacy</a></p>
 </footer>
 
 <dialog class="window" id="window"><div class="in"></div></dialog>
